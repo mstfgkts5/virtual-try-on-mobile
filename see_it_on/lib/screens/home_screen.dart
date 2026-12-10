@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import '../core/design/logo.dart';
 import '../core/design/widgets.dart';
 import '../core/l10n_ext.dart';
+import '../models/garment_item.dart';
 import '../models/spin.dart';
 import '../models/spin_preset.dart';
 import '../services/api_service.dart';
 import '../services/demo_results.dart';
+import '../services/garment_repository.dart';
 import '../services/media_picker.dart';
+import '../services/wardrobe_repository.dart';
+import '../widgets/my_garments_sheet.dart';
 import 'camera_capture_screen.dart';
 import 'live_tryon_screen.dart';
 import 'loading_screen.dart';
@@ -18,9 +23,11 @@ import 'wardrobe_screen.dart';
 class HomeScreen extends StatefulWidget {
   /// [picker] verilmezse cihazın galeri/kamera seçicisi kullanılır; testlerde sahte seçici verilir.
   /// [photoChecker] verilmezse fotoğraf kontrolü backend'e sorulur; testlerde sahte kontrol verilir.
-  const HomeScreen({super.key, this.picker, this.photoChecker});
+  /// [garments] verilmezse "Kıyafetlerim" Supabase'de tutulur; testlerde sahte depo verilir.
+  const HomeScreen({super.key, this.picker, this.photoChecker, this.garments});
 
   final MediaPicker? picker;
+  final GarmentRepository? garments;
   final Future<List<String>> Function(Uint8List personBytes, String category)? photoChecker;
 
   @override
@@ -31,6 +38,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Uint8List? _personImageBytes;
   Uint8List? _garmentImageBytes;
   late final MediaPicker _picker = widget.picker ?? ImagePickerMediaPicker();
+  // Yalnızca ilk kullanıldığında kurulur (Supabase başlatılmamış testlerde ana ekran yine açılır)
+  late final GarmentRepository _garments = widget.garments ?? SupabaseGarmentRepository();
 
   // Kullanıcının kendi fotoğrafı için backend uyarıları (kişi küçük, arkası dönük...).
   // Hazır mankenler kontrol edilmez. Eski bir kontrolün geç gelen yanıtı yenisini ezmesin diye sıra no tutulur.
@@ -95,6 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _rackController = PageController(viewportFraction: 0.35, initialPage: _currentRackIndex);
+    _loadMyGarments();
   }
 
   @override
@@ -140,6 +150,31 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
   List<Map<String, String>> get _garmentsForCategory =>
       _sampleGarments.where((g) => g['category'] == _category).toList();
+
+  // Raf: örnek kıyafetler, kullanıcının kendi kıyafetleri (Kıyafetlerim) ve en sonda "Kıyafet ekle" kartı
+  List<GarmentItem> _myGarments = const [];
+  bool _rackBusy = false; // kıyafet yükleniyor ya da indiriliyor
+  int get _rackLength => _sampleGarments.length + _myGarments.length + 1;
+  bool _isAddCard(int index) => index == _rackLength - 1;
+  GarmentItem? _myGarmentAt(int index) {
+    final i = index - _sampleGarments.length;
+    return i >= 0 && i < _myGarments.length ? _myGarments[i] : null;
+  }
+
+  /// Kullanıcının kayıtlı kıyafetlerini rafa getirir. Oturum yoksa, tablo kurulmamışsa ya da
+  /// Supabase hiç başlatılmamışsa (testler) raf yalnızca örneklerle kalır.
+  Future<void> _loadMyGarments() async {
+    try {
+      final items = await _garments.fetch();
+      if (!mounted) return;
+      setState(() {
+        _myGarments = items;
+        _currentRackIndex = _currentRackIndex.clamp(0, _rackLength - 1);
+      });
+    } catch (e) {
+      debugPrint('[Home] Raf için kıyafetler alınamadı: $e');
+    }
+  }
 
   /// Manken ve örnek kıyafet seçicilerinin ortak alt sayfası
   void _showPickerSheet({
@@ -287,8 +322,56 @@ class _HomeScreenState extends State<HomeScreen> {
           _garmentImageBytes = bytes;
           _garmentId = null;
         });
+        _offerSaveGarment(bytes, _category);
       }
     }
+  }
+
+  // Kendi kıyafet fotoğrafı seçilince "Kıyafetlerim'e kaydet" önerilir (kullanıcı testi, K5)
+  void _offerSaveGarment(Uint8List bytes, String category) {
+    final l = context.l10n;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(l.myGarmentsSavePrompt),
+        duration: const Duration(seconds: 6),
+        action: SnackBarAction(label: l.myGarmentsSave, onPressed: () => _saveGarment(bytes, category)),
+      ));
+  }
+
+  Future<void> _saveGarment(Uint8List bytes, String category) async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final danger = context.tokens.danger;
+    String message;
+    var error = true;
+    try {
+      await _garments.add(bytes, category);
+      message = l.myGarmentsSaved;
+      error = false;
+      _loadMyGarments();
+    } on NotSignedInException {
+      message = l.myGarmentsNeedLogin;
+    } on GarmentsNotSetUpException {
+      message = l.myGarmentsNotSetUp;
+    } catch (e) {
+      debugPrint('[Home] Kıyafet kaydedilemedi: $e');
+      message = l.myGarmentsSaveFailed;
+    }
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message), backgroundColor: error ? danger : null));
+  }
+
+  Future<void> _showMyGarments() async {
+    final bytes = await showMyGarmentsSheet(context, repository: _garments, category: _category);
+    if (!mounted) return;
+    _loadMyGarments(); // alt sayfada silinen kıyafetler raftan da kalksın
+    if (bytes == null) return;
+    setState(() {
+      _garmentImageBytes = bytes;
+      _garmentId = null;
+    });
   }
 
   // Uygulama içi kamera: silüet rehberli tam boy çekim; galeriye geçilirse galeri seçici açılır
@@ -570,6 +653,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   // Raftaki kıyafeti 2. adıma yükler ve kategoriyi kıyafete göre değiştirir
   Future<void> _selectRackGarment(int index) async {
+    if (_isAddCard(index)) return _addRackGarment();
+    final mine = _myGarmentAt(index);
+    if (mine != null) return _selectMyRackGarment(mine);
     final garment = _sampleGarments[index];
     setState(() => _category = garment['category']!);
     await _loadAsset(false, 'assets/images/garments/${garment['id']}.jpg');
@@ -578,6 +664,114 @@ class _HomeScreenState extends State<HomeScreen> {
       SnackBar(
         content: Text(context.l10n.homeRackSelected(garmentName(context.l10n, garment['id']!))),
         duration: const Duration(seconds: 3),
+      ),
+    );
+  }
+
+  Future<void> _selectMyRackGarment(GarmentItem item) async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final danger = context.tokens.danger;
+    setState(() => _rackBusy = true);
+    try {
+      final bytes = await _garments.download(item);
+      if (!mounted) return;
+      setState(() {
+        _category = item.category;
+        _garmentImageBytes = bytes;
+        _garmentId = null;
+      });
+      _checkPhoto(); // denenecek bölge değişmiş olabilir
+      messenger.showSnackBar(SnackBar(
+        content: Text(l.homeRackSelected(l.homeRackMine)),
+        duration: const Duration(seconds: 3),
+      ));
+    } catch (e) {
+      debugPrint('[Home] Raftaki kıyafet indirilemedi: $e');
+      messenger.showSnackBar(SnackBar(content: Text(l.myGarmentsLoadFailed), backgroundColor: danger));
+    } finally {
+      if (mounted) setState(() => _rackBusy = false);
+    }
+  }
+
+  /// "Kıyafet ekle": galeriden fotoğraf, kategori seçimi, Kıyafetlerim'e kayıt; yeni kıyafet rafta gösterilir.
+  Future<void> _addRackGarment() async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final danger = context.tokens.danger;
+    final file = await _picker.pickImage(ImageSource.gallery);
+    if (file == null || !mounted) return;
+    final bytes = await file.readAsBytes();
+    if (!mounted) return;
+    final category = await _askCategory();
+    if (category == null || !mounted) return;
+
+    setState(() => _rackBusy = true);
+    String? error;
+    try {
+      await _garments.add(bytes, category);
+    } on NotSignedInException {
+      error = l.myGarmentsNeedLogin;
+    } on GarmentsNotSetUpException {
+      error = l.myGarmentsNotSetUp;
+    } catch (e) {
+      debugPrint('[Home] Rafa kıyafet eklenemedi: $e');
+      error = l.myGarmentsSaveFailed;
+    }
+    if (!mounted) return;
+    if (error != null) {
+      setState(() => _rackBusy = false);
+      messenger.showSnackBar(SnackBar(content: Text(error), backgroundColor: danger));
+      return;
+    }
+    await _loadMyGarments();
+    if (!mounted) return;
+    setState(() {
+      _rackBusy = false;
+      // Yeni kıyafet en yeni önce gelir: örneklerden hemen sonraki kart
+      _category = category;
+      _garmentImageBytes = bytes;
+      _garmentId = null;
+    });
+    _checkPhoto();
+    if (_rackController.hasClients) {
+      _rackController.animateToPage(
+        _sampleGarments.length,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeInOut,
+      );
+    }
+    messenger.showSnackBar(SnackBar(content: Text(l.homeRackAdded)));
+  }
+
+  Future<String?> _askCategory() {
+    final l = context.l10n;
+    return showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: context.tokens.paper,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(SeeItOnTokens.radiusLg)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              EditorialHeading(l.homeRackAskCategory, size: 22),
+              const HairlineDivider(verticalPadding: 14),
+              for (final id in _categoryIcons.keys)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(_categoryIcons[id]),
+                  title: Text(categoryName(l, id)),
+                  subtitle: Text(categoryHint(l, id), maxLines: 2, overflow: TextOverflow.ellipsis),
+                  onTap: () => Navigator.pop(ctx, id),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -591,7 +785,10 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: t.paper,
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
-        title: const Text('SeeItOn'),
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [SeeItOnMark(size: 24), SizedBox(width: 8), Text('SeeItOn')],
+        ),
         actions: [
           IconButton(tooltip: l.navWardrobe, icon: const Icon(Icons.checkroom_outlined), onPressed: _openWardrobe),
           IconButton(tooltip: l.navProfile, icon: const Icon(Icons.person_outline), onPressed: _openSettings),
@@ -659,6 +856,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           _buildCardButton(Icons.camera_alt_outlined, l.homeCamera, () => _pickImage(false, ImageSource.camera)),
                           if (_garmentsForCategory.isNotEmpty)
                             _buildCardButton(Icons.style_outlined, l.homeSample, _showGarmentPicker),
+                          _buildCardButton(Icons.bookmark_border, l.homeMyGarments, _showMyGarments),
                         ],
                         footer: _videoBytes == null ? null : _buildGarmentBackRow(),
                       ),
@@ -727,7 +925,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildAnimatedRack() {
     final l = context.l10n;
     final t = context.tokens;
-    final current = _sampleGarments[_currentRackIndex];
+    final index = _currentRackIndex.clamp(0, _rackLength - 1);
+    final isAdd = _isAddCard(index);
+    final mine = _myGarmentAt(index);
+    final sample = isAdd || mine != null ? null : _sampleGarments[index];
+    final title = isAdd ? l.homeRackAdd : (mine != null ? l.homeRackMine : garmentName(l, sample!['id']!));
+    final subtitle = isAdd ? l.homeRackAddHint : categoryName(l, mine?.category ?? sample!['category']!);
     return Column(
       children: [
         EditorialOverline(l.homeRackTitle),
@@ -750,7 +953,7 @@ class _HomeScreenState extends State<HomeScreen> {
               PageView.builder(
                 controller: _rackController,
                 onPageChanged: (index) => setState(() => _currentRackIndex = index),
-                itemCount: _sampleGarments.length,
+                itemCount: _rackLength,
                 itemBuilder: (context, index) {
                   return AnimatedBuilder(
                     animation: _rackController,
@@ -802,10 +1005,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               borderRadius: BorderRadius.circular(SeeItOnTokens.radiusSm),
                               border: Border.all(color: t.line),
                             ),
-                            child: Image.asset(
-                              'assets/images/garments/${_sampleGarments[index]['id']}.jpg',
-                              fit: BoxFit.cover,
-                            ),
+                            child: _buildRackImage(index),
                           ),
                         ),
                       ],
@@ -819,24 +1019,55 @@ class _HomeScreenState extends State<HomeScreen> {
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 300),
           child: Column(
-            key: ValueKey<int>(_currentRackIndex),
+            key: ValueKey<String>('$index-${mine?.id}'),
             children: [
-              Text(
-                garmentName(l, current['id']!),
-                style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontSize: 18),
-              ),
+              Text(title, style: Theme.of(context).textTheme.headlineSmall!.copyWith(fontSize: 18)),
               const SizedBox(height: 2),
-              Caption(categoryName(l, current['category']!), italic: true),
+              Caption(subtitle, italic: true, textAlign: TextAlign.center),
               const SizedBox(height: 12),
               PillButton(
-                label: l.homeRackSelect,
-                onPressed: () => _selectRackGarment(_currentRackIndex),
+                label: isAdd ? l.homeRackAddButton : l.homeRackSelect,
+                icon: isAdd ? Icons.add : null,
+                busy: _rackBusy,
+                onPressed: () => _selectRackGarment(index),
               ),
             ],
           ),
         ),
       ],
     );
+  }
+
+  Widget _buildRackImage(int index) {
+    final t = context.tokens;
+    if (_isAddCard(index)) {
+      return Column(
+        key: const Key('rackAddCard'),
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.add, color: t.accent, size: 30),
+          const SizedBox(height: 6),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Text(
+              context.l10n.homeRackAdd,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.labelLarge!.copyWith(fontSize: 11),
+            ),
+          ),
+        ],
+      );
+    }
+    final mine = _myGarmentAt(index);
+    if (mine != null) {
+      return Image(
+        key: ValueKey('rackMine-${mine.id}'),
+        image: _garments.thumbnail(mine),
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => Icon(Icons.image_not_supported_outlined, color: t.muted),
+      );
+    }
+    return Image.asset('assets/images/garments/${_sampleGarments[index]['id']}.jpg', fit: BoxFit.cover);
   }
 
   Widget _buildUploadCard({

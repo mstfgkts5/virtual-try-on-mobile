@@ -16,7 +16,7 @@ abstract class WardrobeRepository {
 
   Future<void> delete(WardrobeItem item);
 
-  /// Kullanıcının tüm görsellerini, kayıtlarını ve hesabını kalıcı olarak siler (KVKK md. 7 ve 11).
+  /// Kullanıcının tüm görsellerini (Kıyafetlerim dahil), kayıtlarını ve hesabını kalıcı olarak siler (KVKK md. 7 ve 11).
   Future<void> deleteAccount();
 }
 
@@ -122,12 +122,20 @@ class SupabaseWardrobeRepository implements WardrobeRepository {
 
     // 1) Kullanıcı klasöründeki tüm görseller (depo kuralı yalnızca kendi klasörüne izin verir)
     final storage = _client.storage.from(WardrobeItem.bucket);
-    final files = await storage.list(path: user.id);
-    if (files.isNotEmpty) {
-      await storage.remove([for (final f in files) '${user.id}/${f.name}']);
+    //    Kıyafetlerim fotoğrafları alt klasörde (<kullanıcı-id>/garments/); list() alt klasöre inmez.
+    //    Klasör girdilerinin id'si null'dır, onlar dosya değildir.
+    for (final folder in [user.id, '${user.id}/garments']) {
+      final files = await storage.list(path: folder);
+      final paths = [for (final f in files) if (f.id != null) '$folder/${f.name}'];
+      if (paths.isNotEmpty) await storage.remove(paths);
     }
-    // 2) Gardırop kayıtları
+    // 2) Gardırop ve Kıyafetlerim kayıtları (garments tablosu henüz kurulmadıysa atlanır)
     await _client.from('wardrobe').delete().eq('user_id', user.id);
+    try {
+      await _client.from('garments').delete().eq('user_id', user.id);
+    } catch (e) {
+      debugPrint('[Wardrobe] garments temizlenemedi (tablo yok olabilir): $e');
+    }
     // 3) Hesabın kendisi: supabase/privacy_setup.sql içindeki delete_user() fonksiyonu
     await _client.rpc('delete_user');
     // Yerel oturumu da kapat; sunucuda kullanıcı zaten silindiği için hata yok sayılır

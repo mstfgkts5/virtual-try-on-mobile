@@ -155,7 +155,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Lütfen denemek istediğiniz kıyafeti (Adım 2) seçin!';
 
   @override
-  String get homeRackTitle => 'ÖRNEK KIYAFET RAFI';
+  String get homeRackTitle => 'KIYAFET RAFI';
 
   @override
   String get homeRackSelect => 'BU PARÇAYI SEÇ';
@@ -768,44 +768,37 @@ class AppLocalizationsTr extends AppLocalizations {
       'Fotoğrafın çözünürlüğü düşük; daha net bir fotoğraf kullan.';
 
   @override
-  String get loadingErrorTitle =>
-      'Deneme tamamlanamadı';
+  String get loadingErrorTitle => 'Deneme tamamlanamadı';
 
   @override
-  String get actionRetry =>
-      'Tekrar dene';
+  String get actionRetry => 'Tekrar dene';
 
   @override
-  String get actionGoBack =>
-      'Geri dön';
+  String get actionGoBack => 'Geri dön';
 
   @override
   String get loadingDemoHint =>
       'Bu manken ve kıyafet için önceden üretilmiş bir sonuç var; sunucu olmadan gösterilebilir.';
 
   @override
-  String get loadingShowDemo =>
-      'Örnek sonucu göster';
+  String get loadingShowDemo => 'Örnek sonucu göster';
 
   @override
   String get resultDemoBadge =>
       'Örnek sonuç: sunucu kapalıyken önceden üretilmiş sonuç gösteriliyor.';
 
   @override
-  String get settingsServer =>
-      'SUNUCU';
+  String get settingsServer => 'SUNUCU';
 
   @override
   String get settingsServerHint =>
       'Yapay zeka sunucusunun adresi. Telefon ve bilgisayar aynı ağdayken bilgisayarın IP adresini yaz, örneğin 172.20.10.2:8000.';
 
   @override
-  String get settingsServerSave =>
-      'Kaydet ve bağlantıyı dene';
+  String get settingsServerSave => 'Kaydet ve bağlantıyı dene';
 
   @override
-  String get settingsServerOk =>
-      'Sunucuya bağlanıldı.';
+  String get settingsServerOk => 'Sunucuya bağlanıldı.';
 
   @override
   String get settingsServerFail =>
@@ -814,4 +807,78 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingsServerInvalid =>
       'Geçerli bir adres yaz, örneğin 172.20.10.2:8000.';
+
+  @override
+  String get homeMyGarments => 'Kıyafetlerim';
+
+  @override
+  String myGarmentsTitle(String category) {
+    return 'Kıyafetlerim · $category';
+  }
+
+  @override
+  String get myGarmentsHint =>
+      'Kendi kıyafet fotoğrafların; dokununca denemeye eklenir.';
+
+  @override
+  String get myGarmentsEmpty =>
+      'Bu kategoride kayıtlı kıyafetin yok. Galeriden ya da kameradan bir kıyafet seçince \"Kaydet\"e dokun, burada görünür.';
+
+  @override
+  String get myGarmentsNeedLogin =>
+      'Kıyafetlerini kaydetmek ve burada görmek için giriş yap.';
+
+  @override
+  String get myGarmentsNotSetUp =>
+      'Kıyafetlerim henüz kurulmadı (supabase/setup_garments.sql çalıştırılmalı).';
+
+  @override
+  String get myGarmentsLoadFailed =>
+      'Kıyafetlerin yüklenemedi. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get myGarmentsDelete => 'Sil';
+
+  @override
+  String get myGarmentsDeleteTitle => 'Kıyafet silinsin mi?';
+
+  @override
+  String get myGarmentsDeleteBody =>
+      'Fotoğraf Kıyafetlerim listesinden ve hesabından kalıcı olarak silinir.';
+
+  @override
+  String get myGarmentsDeleteFailed => 'Kıyafet silinemedi. Tekrar dene.';
+
+  @override
+  String get myGarmentsSavePrompt =>
+      'Bu kıyafeti Kıyafetlerim\'e kaydetmek ister misin?';
+
+  @override
+  String get myGarmentsSave => 'Kaydet';
+
+  @override
+  String get myGarmentsSaved => 'Kıyafetlerim\'e kaydedildi.';
+
+  @override
+  String get myGarmentsSaveFailed =>
+      'Kıyafet kaydedilemedi. Bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get homeRackMine => 'Kıyafetim';
+
+  @override
+  String get homeRackAdd => 'Kıyafet ekle';
+
+  @override
+  String get homeRackAddHint =>
+      'Kendi kıyafetinin fotoğrafını rafa ekle, istediğin zaman dene.';
+
+  @override
+  String get homeRackAddButton => 'KIYAFET EKLE';
+
+  @override
+  String get homeRackAdded => 'Kıyafetin rafa eklendi ve seçildi.';
+
+  @override
+  String get homeRackAskCategory => 'Bu kıyafet hangisi?';
 }

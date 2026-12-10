@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../core/design/logo.dart';
 import '../core/design/widgets.dart';
 import '../core/l10n_ext.dart';
 import '../services/auth_errors.dart';
@@ -94,7 +95,13 @@ class _LoginScreenState extends State<LoginScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const EditorialOverline('SeeItOn'),
+                const Row(
+                  children: [
+                    SeeItOnMark(size: 26),
+                    SizedBox(width: 10),
+                    EditorialOverline('SeeItOn'),
+                  ],
+                ),
                 const HairlineDivider(verticalPadding: 14),
                 EditorialHeading(_isLogin ? l.loginTitle : l.signupTitle),
                 const SizedBox(height: 8),

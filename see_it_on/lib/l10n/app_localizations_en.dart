@@ -152,7 +152,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNeedGarment => 'Please choose a garment to try on (Step 2)!';
 
   @override
-  String get homeRackTitle => 'SAMPLE GARMENT RACK';
+  String get homeRackTitle => 'GARMENT RACK';
 
   @override
   String get homeRackSelect => 'PICK THIS ITEM';
@@ -768,44 +768,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'The photo resolution is low; use a sharper photo.';
 
   @override
-  String get loadingErrorTitle =>
-      'Try-on could not finish';
+  String get loadingErrorTitle => 'Try-on could not finish';
 
   @override
-  String get actionRetry =>
-      'Try again';
+  String get actionRetry => 'Try again';
 
   @override
-  String get actionGoBack =>
-      'Go back';
+  String get actionGoBack => 'Go back';
 
   @override
   String get loadingDemoHint =>
       'A result for this mannequin and garment was generated earlier and can be shown without the server.';
 
   @override
-  String get loadingShowDemo =>
-      'Show sample result';
+  String get loadingShowDemo => 'Show sample result';
 
   @override
   String get resultDemoBadge =>
       'Sample result: shown from a result generated earlier, because the server is offline.';
 
   @override
-  String get settingsServer =>
-      'SERVER';
+  String get settingsServer => 'SERVER';
 
   @override
   String get settingsServerHint =>
       'Address of the AI server. With the phone and the computer on the same network, enter the computer\'s IP address, for example 172.20.10.2:8000.';
 
   @override
-  String get settingsServerSave =>
-      'Save and test the connection';
+  String get settingsServerSave => 'Save and test the connection';
 
   @override
-  String get settingsServerOk =>
-      'Connected to the server.';
+  String get settingsServerOk => 'Connected to the server.';
 
   @override
   String get settingsServerFail =>
@@ -814,4 +807,78 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsServerInvalid =>
       'Enter a valid address, for example 172.20.10.2:8000.';
+
+  @override
+  String get homeMyGarments => 'My clothes';
+
+  @override
+  String myGarmentsTitle(String category) {
+    return 'My clothes · $category';
+  }
+
+  @override
+  String get myGarmentsHint => 'Photos of your own clothes; tap one to use it.';
+
+  @override
+  String get myGarmentsEmpty =>
+      'No saved clothes in this category. Pick a garment from the gallery or camera and tap \"Save\" to keep it here.';
+
+  @override
+  String get myGarmentsNeedLogin =>
+      'Sign in to save your clothes and see them here.';
+
+  @override
+  String get myGarmentsNotSetUp =>
+      'My clothes is not set up yet (run supabase/setup_garments.sql).';
+
+  @override
+  String get myGarmentsLoadFailed =>
+      'Could not load your clothes. Check your connection and try again.';
+
+  @override
+  String get myGarmentsDelete => 'Delete';
+
+  @override
+  String get myGarmentsDeleteTitle => 'Delete this garment?';
+
+  @override
+  String get myGarmentsDeleteBody =>
+      'The photo is permanently removed from My clothes and your account.';
+
+  @override
+  String get myGarmentsDeleteFailed =>
+      'Could not delete the garment. Try again.';
+
+  @override
+  String get myGarmentsSavePrompt => 'Save this garment to My clothes?';
+
+  @override
+  String get myGarmentsSave => 'Save';
+
+  @override
+  String get myGarmentsSaved => 'Saved to My clothes.';
+
+  @override
+  String get myGarmentsSaveFailed =>
+      'Could not save the garment. Check your connection and try again.';
+
+  @override
+  String get homeRackMine => 'My garment';
+
+  @override
+  String get homeRackAdd => 'Add garment';
+
+  @override
+  String get homeRackAddHint =>
+      'Add a photo of your own garment to the rack and try it on any time.';
+
+  @override
+  String get homeRackAddButton => 'ADD GARMENT';
+
+  @override
+  String get homeRackAdded =>
+      'Your garment was added to the rack and selected.';
+
+  @override
+  String get homeRackAskCategory => 'What kind of garment is this?';
 }

@@ -1,11 +1,11 @@
 {
-    "name": "see_it_on",
-    "short_name": "see_it_on",
+    "name": "SeeItOn",
+    "short_name": "SeeItOn",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F6F3EE",
+    "theme_color": "#7A2E3A",
+    "description": "SeeItOn – sanal kabin: kıyafeti üzerinde gör.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
@@ -32,4 +32,4 @@
             "purpose": "maskable"
         }
     ]
-}
+}

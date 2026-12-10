@@ -371,7 +371,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeRackTitle.
   ///
   /// In tr, this message translates to:
-  /// **'ÖRNEK KIYAFET RAFI'**
+  /// **'KIYAFET RAFI'**
   String get homeRackTitle;
 
   /// No description provided for @homeRackSelect.
@@ -1501,6 +1501,132 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Geçerli bir adres yaz, örneğin 172.20.10.2:8000.'**
   String get settingsServerInvalid;
+
+  /// No description provided for @homeMyGarments.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafetlerim'**
+  String get homeMyGarments;
+
+  /// No description provided for @myGarmentsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafetlerim · {category}'**
+  String myGarmentsTitle(String category);
+
+  /// No description provided for @myGarmentsHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi kıyafet fotoğrafların; dokununca denemeye eklenir.'**
+  String get myGarmentsHint;
+
+  /// No description provided for @myGarmentsEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kategoride kayıtlı kıyafetin yok. Galeriden ya da kameradan bir kıyafet seçince \"Kaydet\"e dokun, burada görünür.'**
+  String get myGarmentsEmpty;
+
+  /// No description provided for @myGarmentsNeedLogin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafetlerini kaydetmek ve burada görmek için giriş yap.'**
+  String get myGarmentsNeedLogin;
+
+  /// No description provided for @myGarmentsNotSetUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafetlerim henüz kurulmadı (supabase/setup_garments.sql çalıştırılmalı).'**
+  String get myGarmentsNotSetUp;
+
+  /// No description provided for @myGarmentsLoadFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafetlerin yüklenemedi. Bağlantını kontrol edip tekrar dene.'**
+  String get myGarmentsLoadFailed;
+
+  /// No description provided for @myGarmentsDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get myGarmentsDelete;
+
+  /// No description provided for @myGarmentsDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafet silinsin mi?'**
+  String get myGarmentsDeleteTitle;
+
+  /// No description provided for @myGarmentsDeleteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf Kıyafetlerim listesinden ve hesabından kalıcı olarak silinir.'**
+  String get myGarmentsDeleteBody;
+
+  /// No description provided for @myGarmentsDeleteFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafet silinemedi. Tekrar dene.'**
+  String get myGarmentsDeleteFailed;
+
+  /// No description provided for @myGarmentsSavePrompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kıyafeti Kıyafetlerim\'e kaydetmek ister misin?'**
+  String get myGarmentsSavePrompt;
+
+  /// No description provided for @myGarmentsSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get myGarmentsSave;
+
+  /// No description provided for @myGarmentsSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafetlerim\'e kaydedildi.'**
+  String get myGarmentsSaved;
+
+  /// No description provided for @myGarmentsSaveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafet kaydedilemedi. Bağlantını kontrol edip tekrar dene.'**
+  String get myGarmentsSaveFailed;
+
+  /// No description provided for @homeRackMine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafetim'**
+  String get homeRackMine;
+
+  /// No description provided for @homeRackAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafet ekle'**
+  String get homeRackAdd;
+
+  /// No description provided for @homeRackAddHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi kıyafetinin fotoğrafını rafa ekle, istediğin zaman dene.'**
+  String get homeRackAddHint;
+
+  /// No description provided for @homeRackAddButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'KIYAFET EKLE'**
+  String get homeRackAddButton;
+
+  /// No description provided for @homeRackAdded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafetin rafa eklendi ve seçildi.'**
+  String get homeRackAdded;
+
+  /// No description provided for @homeRackAskCategory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kıyafet hangisi?'**
+  String get homeRackAskCategory;
 }
 
 class _AppLocalizationsDelegate
