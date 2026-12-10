@@ -1627,6 +1627,12 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu kıyafet hangisi?'**
   String get homeRackAskCategory;
+
+  /// No description provided for @homeRackDeleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kıyafet raftan ve hesabından silindi.'**
+  String get homeRackDeleted;
 }
 
 class _AppLocalizationsDelegate

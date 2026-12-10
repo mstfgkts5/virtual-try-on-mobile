@@ -254,5 +254,6 @@
   "homeRackAddHint": "Add a photo of your own garment to the rack and try it on any time.",
   "homeRackAddButton": "ADD GARMENT",
   "homeRackAdded": "Your garment was added to the rack and selected.",
-  "homeRackAskCategory": "What kind of garment is this?"
+  "homeRackAskCategory": "What kind of garment is this?",
+  "homeRackDeleted": "The garment was removed from the rack and your account."
 }

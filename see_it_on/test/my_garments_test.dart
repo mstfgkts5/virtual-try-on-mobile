@@ -254,6 +254,26 @@ void main() {
       expect(find.text(l.homeStepGarment(categoryName(l, 'lower'))), findsOneWidget);
     });
 
+    testWidgets('raftaki kendi kıyafeti Sil ile onaydan sonra silinir; örneklerde Sil yok', (tester) async {
+      final repo = FakeGarmentRepository(items: [_lower1]);
+      await openHome(tester, repo);
+      // Açılışta seçili olan örnek kıyafette silme düğmesi görünmez
+      expect(find.byKey(const Key('rackDelete')), findsNothing);
+
+      await goToRackCard(tester, find.byKey(const ValueKey('rackMine-l1')));
+      final delete = find.byKey(const Key('rackDelete'));
+      await tester.ensureVisible(delete);
+      await tester.tap(delete);
+      await tester.pumpAndSettle();
+      expect(find.text(l.myGarmentsDeleteTitle), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, l.myGarmentsDelete).last);
+      await tester.pumpAndSettle();
+
+      expect(repo.deleted, ['l1']);
+      expect(find.byKey(const ValueKey('rackMine-l1')), findsNothing);
+      expect(find.text(l.homeRackDeleted), findsOneWidget);
+    });
+
     testWidgets('oturum yoksa Kıyafet ekle giriş mesajı verir, raf değişmez', (tester) async {
       final repo = FakeGarmentRepository(addError: const NotSignedInException());
       await openHome(tester, repo);

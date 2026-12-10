@@ -881,4 +881,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeRackAskCategory => 'What kind of garment is this?';
+
+  @override
+  String get homeRackDeleted =>
+      'The garment was removed from the rack and your account.';
 }
