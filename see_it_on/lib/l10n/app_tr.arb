@@ -52,7 +52,7 @@
   "homeTryOnBadge": "Try On",
   "homeNeedPerson": "Lütfen önce kendi fotoğrafınızı (Adım 1) yükleyin!",
   "homeNeedGarment": "Lütfen denemek istediğiniz kıyafeti (Adım 2) seçin!",
-  "homeRackTitle": "ÖRNEK KIYAFET RAFI",
+  "homeRackTitle": "KIYAFET RAFI",
   "homeRackSelect": "BU PARÇAYI SEÇ",
   "homeRackSelected": "{garment} seçildi. Şimdi fotoğrafını ekle ve \"Üzerimde Gör\"e bas.",
   "@homeRackSelected": {
@@ -366,5 +366,39 @@
   "actionGoBack": "Geri dön",
   "loadingDemoHint": "Bu manken ve kıyafet için önceden üretilmiş bir sonuç var; sunucu olmadan gösterilebilir.",
   "loadingShowDemo": "Örnek sonucu göster",
-  "resultDemoBadge": "Örnek sonuç: sunucu kapalıyken önceden üretilmiş sonuç gösteriliyor."
+  "resultDemoBadge": "Örnek sonuç: sunucu kapalıyken önceden üretilmiş sonuç gösteriliyor.",
+  "settingsServer": "SUNUCU",
+  "settingsServerHint": "Yapay zeka sunucusunun adresi. Telefon ve bilgisayar aynı ağdayken bilgisayarın IP adresini yaz, örneğin 172.20.10.2:8000.",
+  "settingsServerSave": "Kaydet ve bağlantıyı dene",
+  "settingsServerOk": "Sunucuya bağlanıldı.",
+  "settingsServerFail": "Sunucuya ulaşılamadı. Adresi ve iki cihazın aynı ağda olduğunu kontrol et.",
+  "settingsServerInvalid": "Geçerli bir adres yaz, örneğin 172.20.10.2:8000.",
+  "homeMyGarments": "Kıyafetlerim",
+  "myGarmentsTitle": "Kıyafetlerim · {category}",
+  "@myGarmentsTitle": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "myGarmentsHint": "Kendi kıyafet fotoğrafların; dokununca denemeye eklenir.",
+  "myGarmentsEmpty": "Bu kategoride kayıtlı kıyafetin yok. Galeriden ya da kameradan bir kıyafet seçince \"Kaydet\"e dokun, burada görünür.",
+  "myGarmentsNeedLogin": "Kıyafetlerini kaydetmek ve burada görmek için giriş yap.",
+  "myGarmentsNotSetUp": "Kıyafetlerim henüz kurulmadı (supabase/setup_garments.sql çalıştırılmalı).",
+  "myGarmentsLoadFailed": "Kıyafetlerin yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+  "myGarmentsDelete": "Sil",
+  "myGarmentsDeleteTitle": "Kıyafet silinsin mi?",
+  "myGarmentsDeleteBody": "Fotoğraf Kıyafetlerim listesinden ve hesabından kalıcı olarak silinir.",
+  "myGarmentsDeleteFailed": "Kıyafet silinemedi. Tekrar dene.",
+  "myGarmentsSavePrompt": "Bu kıyafeti Kıyafetlerim'e kaydetmek ister misin?",
+  "myGarmentsSave": "Kaydet",
+  "myGarmentsSaved": "Kıyafetlerim'e kaydedildi.",
+  "myGarmentsSaveFailed": "Kıyafet kaydedilemedi. Bağlantını kontrol edip tekrar dene.",
+  "homeRackMine": "Kıyafetim",
+  "homeRackAdd": "Kıyafet ekle",
+  "homeRackAddHint": "Kendi kıyafetinin fotoğrafını rafa ekle, istediğin zaman dene.",
+  "homeRackAddButton": "KIYAFET EKLE",
+  "homeRackAdded": "Kıyafetin rafa eklendi ve seçildi.",
+  "homeRackAskCategory": "Bu kıyafet hangisi?"
 }

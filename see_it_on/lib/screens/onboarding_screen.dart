@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/design/logo.dart';
 import '../core/design/widgets.dart';
 import '../core/l10n_ext.dart';
 import 'login_screen.dart';
@@ -27,7 +28,7 @@ class OnboardingScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // Maskelet ve künye
-              Text('SeeItOn', textAlign: TextAlign.center, style: text.displaySmall),
+              const Center(child: SeeItOnLogo()),
               const SizedBox(height: 4),
               Center(child: EditorialOverline(l.onboardingIssue)),
               const HairlineDivider(verticalPadding: 14),

@@ -1,0 +1,247 @@
+00:00 +0: loading C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart
+00:00 +0: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: hatalı e-posta/şifre
+00:00 +1: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: kayıtlı e-posta
+00:00 +2: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: zayıf şifre
+00:00 +3: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: geçersiz e-posta
+00:00 +4: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: bağlantı hataları
+00:00 +5: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: bilinmeyen hata genel mesaja düşer
+00:00 +6: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: e-posta biçimi
+00:00 +7: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: çok fazla deneme
+00:00 +8: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: zaman aşımı bağlantı hatası sayılır
+00:01 +9: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: başlangıçta oturum var → HOME
+00:01 +10: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: başlangıçta oturum yok → WELCOME
+00:01 +11: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: oturum açılınca HOME'a geçer
+00:01 +12: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: çıkış yapılınca HOME ağaçtan kalkar
+00:01 +13: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: akış hata verirse mevcut oturuma göre karar verir
+00:01 +14: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: kamera hata kodları doğru sınıflanır
+00:01 +15: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:01 +16: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:01 +17: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:01 +18: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:01 +19: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:01 +19: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_controller_test.dart: depolama hatasında rıza yok, çökme yok
+[ConsentController] Onay durumu okunamadı: Bad state: x
+[ConsentController] Onay kaydedilemedi: Bad state: x
+00:01 +20: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:02 +21: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: önizlemedeyken arka plandan dönülürse kamera yeniden açılır
+00:02 +22: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:02 +23: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:02 +23: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: eski başlatmanın geç gelen hatası yok sayılır
+[CameraCapture] Kamera açılamadı: Instance of 'NoCameraException'
+00:02 +24: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:02 +25: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:02 +26: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:02 +26: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: kamera yok mesajı
+[CameraCapture] Kamera açılamadı: Instance of 'NoCameraException'
+00:02 +27: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:02 +28: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:02 +29: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:02 +30: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+[ConsentController] Onay kaydedilemedi: Unsupported operation: in-memory
+00:02 +31: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: tekrar çek önizlemeyi kapatır
+00:02 +32: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: metin dört bölümü içerir
+00:02 +33: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: geri sayım rakamı görünür
+00:03 +34: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: salt okunur modda rıza geri çekilir
+00:03 +35: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: salt okunur modda rıza geri çekilir
+[ConsentController] Onay silinemedi: Unsupported operation: in-memory
+00:03 +36: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:03 +36: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: ConsentGate: rıza yoksa metin, verilince içerik
+[ConsentController] Onay kaydedilemedi: Unsupported operation: in-memory
+00:03 +37: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:03 +38: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:03 +39: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:03 +40: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:03 +41: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:03 +42: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:03 +43: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: tanıtım tr/light 360 taşmasız
+00:03 +44: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_widgets_test.dart: bileşenler dark temada 360 px taşmasız
+00:03 +45: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_widgets_test.dart: bileşenler dark temada 360 px taşmasız
+00:03 +46: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_widgets_test.dart: bileşenler dark temada 360 px taşmasız
+00:03 +47: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_widgets_test.dart: bileşenler dark temada 360 px taşmasız
+00:03 +48: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_widgets_test.dart: bileşenler dark temada 360 px taşmasız
+00:03 +49: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: demo dizini yoksa boş liste
+00:03 +50: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_widgets_test.dart: bileşenler light temada 360 px taşmasız
+00:04 +51: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:04 +52: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:04 +53: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:04 +54: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+[LoadingScreen] Hata: TimeoutException: tryon
+00:04 +55: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:04 +55: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: Tekrar dene isteği yeniden gönderir
+[LoadingScreen] Hata: TimeoutException: tryon
+00:04 +56: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:04 +56: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hazır manken + kıyafette sunucu yoksa demo sonucu açılır
+[LoadingScreen] Hata: TimeoutException: tryon
+00:04 +57: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:04 +57: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: dizinde olmayan çift için demo düğmesi yok
+[LoadingScreen] Hata: TimeoutException: tryon
+00:04 +58: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:04 +59: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:04 +60: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +60: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata ekranı tr/dark 360 taşmasız
+[LoadingScreen] Hata: TimeoutException: tryon
+00:05 +61: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +62: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +62: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata ekranı tr/light 360 taşmasız
+[LoadingScreen] Hata: TimeoutException: tryon
+00:05 +63: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +63: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata ekranı en/dark 360 taşmasız
+[LoadingScreen] Hata: TimeoutException: tryon
+00:05 +64: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +65: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +65: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata ekranı en/light 360 taşmasız
+[LoadingScreen] Hata: TimeoutException: tryon
+00:05 +66: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +67: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +68: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +69: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +70: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +71: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +72: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +73: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +73: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/locale_controller_test.dart: depolama hatasında çökmez, cihaz diline düşer
+[LocaleController] Dil tercihi okunamadı: Bad state: prefs bozuk
+[LocaleController] Dil tercihi kaydedilemedi: Bad state: prefs bozuk
+00:05 +74: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +75: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +76: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +77: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:05 +78: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/live_tryon_screen_test.dart: kıyafet seçilmeden istek gönderilmez
+00:05 +79: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: 60 MB üstü video seçilmez ve uyarı gösterilir
+00:05 +80: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:05 +81: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +82: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +83: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +84: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +85: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +86: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +87: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +88: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +89: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +90: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +91: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:06 +92: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +93: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +94: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +95: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +96: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +97: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +98: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +99: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +100: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +101: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +102: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +102: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: oturum yoksa giriş uyarısı
+[ResultScreen] Gardıroba kaydetme hatası: Instance of 'NotSignedInException'
+00:06 +103: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:06 +103: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğrafla Üzerimde Gör LoadingScreen açar
+[ApiService] İstek Gönderiliyor -> Kategori: upper, BaseUrl: http://10.0.2.2:8000
+[ApiService] Yanıt durumu: 400
+[ApiService] Kritik Bağlantı veya API Hatası: Exception: HTTP 400
+[LoadingScreen] Hata: Exception: HTTP 400
+00:06 +104: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:07 +104: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/live_tryon_screen_test.dart: Kaydet son kareyi tam kaliteyle LoadingScreen e gönderir
+[ApiService] İstek Gönderiliyor -> Kategori: upper, BaseUrl: http://10.0.2.2:8000
+[ApiService] Yanıt durumu: 400
+[ApiService] Kritik Bağlantı veya API Hatası: Exception: HTTP 400
+[LoadingScreen] Hata: Exception: HTTP 400
+00:07 +105: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:07 +106: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:07 +107: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:07 +108: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:07 +109: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:07 +110: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:07 +111: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:07 +112: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:07 +113: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:07 +114: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:07 +115: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kareler geldikçe gösterilir
+00:07 +116: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kareler geldikçe gösterilir
+00:07 +117: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kareler geldikçe gösterilir
+00:07 +118: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kareler geldikçe gösterilir
+00:07 +119: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kareler geldikçe gösterilir
+00:07 +120: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kareler geldikçe gösterilir
+00:07 +121: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kareler geldikçe gösterilir
+00:07 +121: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/theme_mode_controller_test.dart: depolama hatasında sistem, çökme yok
+[ThemeModeController] Tema tercihi okunamadı: Bad state: x
+[ThemeModeController] Tema tercihi kaydedilemedi: Bad state: x
+00:07 +122: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kareler geldikçe gösterilir
+00:07 +123: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kareler geldikçe gösterilir
+00:07 +124: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran tr/light 360 taşmasız
+00:07 +125: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran tr/light 360 taşmasız
+00:07 +125: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: çıkış hata verse de kök ekrana döner
+[SettingsScreen] Çıkış sırasında sunucu hatası: Exception: offline
+00:07 +126: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran tr/light 360 taşmasız
+00:08 +127: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran tr/light 360 taşmasız
+00:08 +128: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +129: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +130: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +131: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +132: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +133: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +134: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +135: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +136: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +137: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +138: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +139: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +140: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +141: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +141: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: hesap silme hata verirse ekranda kalır ve uyarı gösterir
+[SettingsScreen] Hesap silinemedi: Exception: offline
+00:08 +142: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: çıkışta iş iptal edilir
+00:08 +143: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +144: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +145: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +146: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +147: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +148: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +149: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +150: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +151: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +152: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +153: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+00:08 +154: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: geçici ağ hatasında devam eder
+00:08 +155: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:08 +156: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:08 +157: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:08 +158: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:08 +159: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:08 +160: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:08 +161: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:08 +162: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:09 +163: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:09 +164: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:09 +165: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:09 +166: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:09 +167: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:09 +168: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:09 +169: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:09 +170: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:09 +171: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:09 +172: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:09 +173: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: detaydan silme onayla kaldırır
+00:09 +174: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: detaydan silme onayla kaldırır
+00:09 +175: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: detaydan silme onayla kaldırır
+00:09 +176: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü kategori değişince fotoğraf yeni bölge için tekrar kontrol edilir
+00:09 +177: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü kategori değişince fotoğraf yeni bölge için tekrar kontrol edilir
+00:09 +178: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü kategori değişince fotoğraf yeni bölge için tekrar kontrol edilir
+00:10 +179: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü kategori değişince fotoğraf yeni bölge için tekrar kontrol edilir
+00:10 +180: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü kategori değişince fotoğraf yeni bölge için tekrar kontrol edilir
+00:10 +181: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü kategori değişince fotoğraf yeni bölge için tekrar kontrol edilir
+00:10 +182: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü kategori değişince fotoğraf yeni bölge için tekrar kontrol edilir
+00:10 +183: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü kategori değişince fotoğraf yeni bölge için tekrar kontrol edilir
+00:10 +184: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: geçersiz e-posta uyarısı
+00:10 +185: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü uyarı varken Üzerimde Gör önce sorar; Fotoğrafı değiştir denemeyi başlatmaz
+00:10 +186: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü uyarı varken Üzerimde Gör önce sorar; Fotoğrafı değiştir denemeyi başlatmaz
+00:10 +187: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü uyarı varken Üzerimde Gör önce sorar; Fotoğrafı değiştir denemeyi başlatmaz
+00:11 +188: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü Yine de dene denemeyi başlatır
+[ApiService] İstek Gönderiliyor -> Kategori: upper, BaseUrl: http://10.0.2.2:8000
+[ApiService] Yanıt durumu: 400
+[ApiService] Kritik Bağlantı veya API Hatası: Exception: HTTP 400
+[LoadingScreen] Hata: Exception: HTTP 400
+00:12 +189: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü uyarı kutusu en/dark 360 genişlikte taşmasız
+00:12 +190: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü uyarı kutusu tr/light 360 genişlikte taşmasız
+00:13 +191: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü uyarı kodları iki dilde çevrilir
+00:13 +192: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: bağlantı düğümü uyarı kutusunun üstüne binmez
+00:13 +193: All tests passed!

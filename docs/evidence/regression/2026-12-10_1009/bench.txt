@@ -1,0 +1,126 @@
+Backend: {'status': 'ok', 'engine': 'CatVTON', 'gpu': {'name': 'NVIDIA GeForce RTX 5060 Laptop GPU', 'vram_total_mb': 8150, 'vram_free_mb': 4379}}
+Güç durumu: AC (şarjda)
+
+full     upper   http=200 render=16.91 wall=19.52s
+full     upper   http=200 render=17.03 wall=19.63s
+full     upper   http=200 render=17.11 wall=19.77s
+full     lower   http=200 render=18.03 wall=20.63s
+full     lower   http=200 render=18.52 wall=21.09s
+full     lower   http=200 render=17.77 wall=20.36s
+full     overall http=200 render=17.54 wall=20.12s
+full     overall http=200 render=16.9 wall=19.48s
+full     overall http=200 render=16.37 wall=18.82s
+preview  upper   http=200 render=2.04 wall=2.31s
+preview  upper   http=200 render=1.75 wall=2.03s
+preview  upper   http=200 render=1.76 wall=2.02s
+{
+  "backend": {
+    "status": "ok",
+    "engine": "CatVTON",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "vram_total_mb": 8150,
+      "vram_free_mb": 4379
+    }
+  },
+  "power": "AC (şarjda)",
+  "repeat": 3,
+  "by_profile_category": {
+    "full/upper": {
+      "requests": 3,
+      "succeeded": 3,
+      "render_time": {
+        "n": 3,
+        "mean": 17.02,
+        "std": 0.1,
+        "min": 16.91,
+        "max": 17.11,
+        "median": 17.03
+      },
+      "wall_time": {
+        "n": 3,
+        "mean": 19.64,
+        "std": 0.13,
+        "min": 19.52,
+        "max": 19.77,
+        "median": 19.63
+      }
+    },
+    "full/lower": {
+      "requests": 3,
+      "succeeded": 3,
+      "render_time": {
+        "n": 3,
+        "mean": 18.11,
+        "std": 0.38,
+        "min": 17.77,
+        "max": 18.52,
+        "median": 18.03
+      },
+      "wall_time": {
+        "n": 3,
+        "mean": 20.69,
+        "std": 0.37,
+        "min": 20.36,
+        "max": 21.09,
+        "median": 20.63
+      }
+    },
+    "full/overall": {
+      "requests": 3,
+      "succeeded": 3,
+      "render_time": {
+        "n": 3,
+        "mean": 16.94,
+        "std": 0.59,
+        "min": 16.37,
+        "max": 17.54,
+        "median": 16.9
+      },
+      "wall_time": {
+        "n": 3,
+        "mean": 19.47,
+        "std": 0.65,
+        "min": 18.82,
+        "max": 20.12,
+        "median": 19.48
+      }
+    },
+    "preview/upper": {
+      "requests": 3,
+      "succeeded": 3,
+      "render_time": {
+        "n": 3,
+        "mean": 1.85,
+        "std": 0.16,
+        "min": 1.75,
+        "max": 2.04,
+        "median": 1.76
+      },
+      "wall_time": {
+        "n": 3,
+        "mean": 2.12,
+        "std": 0.16,
+        "min": 2.02,
+        "max": 2.31,
+        "median": 2.03
+      }
+    }
+  },
+  "success_rate": {
+    "requests": 12,
+    "succeeded": 12,
+    "rate": 1.0
+  },
+  "errors": [],
+  "capacity": {
+    "sequential_images_per_min": 3.0,
+    "concurrent_3_total_s": 61.63,
+    "concurrent_3_succeeded": 3,
+    "concurrent_3_wall_each": [
+      19.74,
+      41.81,
+      61.62
+    ]
+  }
+}
