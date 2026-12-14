@@ -46,6 +46,11 @@ abstract class CameraService {
 
 /// `camera` eklentisiyle gerçek kamera.
 class PluginCameraService implements CameraService {
+  /// Fotoğraf çekiminde yüksek çözünürlük (veryHigh, 1080p): model kişiyi kadrajdan kırpıp
+  /// büyüttüğü için 720p çekimde sonuç bulanıklaşıyordu. Canlı denemede 720p yeterli ve hızlı.
+  PluginCameraService({this.resolution = ResolutionPreset.high});
+
+  final ResolutionPreset resolution;
   CameraController? _controller;
   List<CameraDescription> _cameras = const [];
   bool _front = true;
@@ -74,7 +79,7 @@ class PluginCameraService implements CameraService {
       if (_cameras.isEmpty) throw const NoCameraException();
       final wanted = front ? CameraLensDirection.front : CameraLensDirection.back;
       final camera = _cameras.firstWhere((c) => c.lensDirection == wanted, orElse: () => _cameras.first);
-      final controller = CameraController(camera, ResolutionPreset.high, enableAudio: false);
+      final controller = CameraController(camera, resolution, enableAudio: false);
       try {
         await controller.initialize();
       } catch (_) {
@@ -95,26 +100,34 @@ class PluginCameraService implements CameraService {
   Widget preview() {
     final c = _controller;
     if (c == null || !c.value.isInitialized) return const SizedBox.shrink();
-    // CameraPreview yatay yönde (masaüstü web kamerası, yan çevrilmiş telefon) yatay oranla,
-    // dikeyde ters oranla çizilir; kutu aynı yönde kurulur ki önizleme 3:4 alanı kaplasın
+    // Önizleme 3:4 alanı kaplayacak gerçek boyutta çizilir (kırpılarak). Ölçekleme dönüşümü
+    // (FittedBox) kullanılmaz: web'de kamera görüntüsü bir HTML <video> öğesidir ve dönüşümle
+    // büyütülmez; 1 piksellik kutuda kalıp vizör kararıyordu (telefon testi).
     return ValueListenableBuilder<CameraValue>(
       valueListenable: c,
-      builder: (context, value, _) {
-        final orientation = value.previewPauseOrientation ?? value.lockedCaptureOrientation ?? value.deviceOrientation;
-        final landscape = orientation == DeviceOrientation.landscapeLeft || orientation == DeviceOrientation.landscapeRight;
-        final ratio = value.aspectRatio;
-        return ClipRect(
-          child: FittedBox(
-            fit: BoxFit.cover,
-            child: SizedBox(
-              width: landscape ? ratio : 1,
-              height: landscape ? 1 : ratio,
+      builder: (context, value, _) => LayoutBuilder(
+        builder: (context, box) {
+          final size = coverSize(
+            box.biggest,
+            previewAspectRatio(value.aspectRatio, landscape: _isLandscape(value)),
+          );
+          return ClipRect(
+            child: OverflowBox(
+              minWidth: size.width,
+              maxWidth: size.width,
+              minHeight: size.height,
+              maxHeight: size.height,
               child: CameraPreview(c),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
+  }
+
+  static bool _isLandscape(CameraValue value) {
+    final orientation = value.previewPauseOrientation ?? value.lockedCaptureOrientation ?? value.deviceOrientation;
+    return orientation == DeviceOrientation.landscapeLeft || orientation == DeviceOrientation.landscapeRight;
   }
 
   @override
@@ -135,4 +148,19 @@ class PluginCameraService implements CameraService {
     _controller = null;
     await c?.dispose();
   }
+}
+
+/// `CameraPreview`'in kendini çizdiği en/boy oranı: kamera oranı yatay verilir, telefon dikeyken
+/// eklenti tersini kullanır.
+double previewAspectRatio(double cameraAspectRatio, {required bool landscape}) {
+  if (cameraAspectRatio <= 0 || !cameraAspectRatio.isFinite) return 3 / 4;
+  return landscape ? cameraAspectRatio : 1 / cameraAspectRatio;
+}
+
+/// [aspect] oranındaki bir görüntünün [box] alanını tamamen kaplaması için gereken boyut
+/// (BoxFit.cover gibi; taşan kısım kırpılır).
+Size coverSize(Size box, double aspect) {
+  if (box.isEmpty || !box.isFinite) return box;
+  if (box.width / box.height > aspect) return Size(box.width, box.width / aspect);
+  return Size(box.height * aspect, box.height);
 }

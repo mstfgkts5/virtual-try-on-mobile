@@ -15,8 +15,10 @@ from spin_jobs import SpinJobManager
 sys.stdout.reconfigure(encoding="utf-8")  # Windows konsolunda Türkçe log'lar için
 
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024
-PREVIEW_SIZE = (384, 512)
-PREVIEW_STEPS = 3
+# Canlı deneme profili. Telefon testi (2026-12-14): 384x512 · 3 adımda kıyafet dağılıyordu.
+# tests/live_quality_sweep.py: 480x640 · 6 adım net (~3,8–4,1 sn, şarjda); 8 adım farkı küçük.
+PREVIEW_SIZE = (480, 640)
+PREVIEW_STEPS = 6
 SPIN_SIZE = (576, 768)  # 360° karelerinde hız öncelikli (12 kare x ~5 sn)
 engine = None  # CatVTONEngine, sunucu açılırken yüklenir
 engine_error = None

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:camera/camera.dart' show ResolutionPreset;
 import 'package:flutter/material.dart';
 
 import '../core/design/theme.dart';
@@ -130,7 +131,8 @@ class CameraCaptureScreen extends StatefulWidget {
 }
 
 class _CameraCaptureScreenState extends State<CameraCaptureScreen> with WidgetsBindingObserver {
-  late final CameraService _camera = widget.service ?? PluginCameraService();
+  late final CameraService _camera =
+      widget.service ?? PluginCameraService(resolution: ResolutionPreset.veryHigh);
   _Phase _phase = _Phase.starting;
   int _remaining = 0;
   Timer? _timer;

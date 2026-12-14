@@ -48,10 +48,10 @@ def test_preview_uses_fast_profile(client):
     c, eng = client
     r = post(c, category="upper", preview="true")
     assert r.status_code == 200, r.text
-    # Canlı deneme: DPM++ 3 adım · 384x512 (ölçüm: ~0,75 sn + maske 0,25 sn, şarjda)
-    assert eng.calls[-1] == {"steps": 3, "size": (384, 512)}
+    # Canlı deneme: DPM++ 6 adım · 480x640 (tarama 2026-12-14: 3 adımda kıyafet dağılıyordu)
+    assert eng.calls[-1] == {"steps": 6, "size": (480, 640)}
     assert eng.crop is False  # önizlemede kişi kırpma yok (hız)
-    assert r.json()["width"] == 384 and r.json()["preview"] is True
+    assert r.json()["width"] == 480 and r.json()["preview"] is True
     # Ağda hızlı gitsin: JPEG ve kişi fotoğrafı yok
     assert base64.b64decode(r.json()["image_base64"])[:2] == bytes([0xFF, 0xD8])
     assert "person_base64" not in r.json()
