@@ -881,4 +881,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get homeRackAskCategory => 'Bu kıyafet hangisi?';
+
+  @override
+  String get homeRackDeleted => 'Kıyafet raftan ve hesabından silindi.';
 }

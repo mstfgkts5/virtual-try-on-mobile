@@ -118,6 +118,7 @@ class CatVTONEngine:
         crop_person: bool = True,
         trim: bool = False,
         color_fix: bool | None = None,
+        canvas_height: int | None = None,
     ) -> TryOnOutput:
         """`size` (genişlik, yükseklik) verilirse o çözünürlükte çalışır (canlı önizleme: 384x512).
 
@@ -138,7 +139,16 @@ class CatVTONEngine:
         if color_fix is None:
             # Tam sonuçta açık (+~0,3 sn): az adımda ve loş/sisli fotoğraflarda renkler soluyordu
             color_fix = size is None
-        canvas = canvas_of(person, max(width, self.width), max(height, self.height)) if use_crop else resize_and_crop(person, (width, height))
+        if use_crop:
+            canvas = canvas_of(person, max(width, self.width), max(height, self.height))
+        elif canvas_height:
+            # Canlı önizleme: model küçük çözünürlükte çalışır, sonuç daha büyük kadraja geri
+            # yapıştırılır; yalnız kıyafet bölgesi büyütülür, yüz ve arka plan kamera karesinden net kalır
+            canvas = canvas_of(person, width, height)
+            if canvas.height > canvas_height:
+                canvas = canvas.resize((round(canvas_height * width / height), canvas_height), Image.LANCZOS)
+        else:
+            canvas = resize_and_crop(person, (width, height))
 
         with self._lock:
             start = time.perf_counter()

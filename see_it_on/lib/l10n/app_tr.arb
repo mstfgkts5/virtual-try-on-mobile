@@ -400,5 +400,6 @@
   "homeRackAddHint": "Kendi kıyafetinin fotoğrafını rafa ekle, istediğin zaman dene.",
   "homeRackAddButton": "KIYAFET EKLE",
   "homeRackAdded": "Kıyafetin rafa eklendi ve seçildi.",
-  "homeRackAskCategory": "Bu kıyafet hangisi?"
+  "homeRackAskCategory": "Bu kıyafet hangisi?",
+  "homeRackDeleted": "Kıyafet raftan ve hesabından silindi."
 }

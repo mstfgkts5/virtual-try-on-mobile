@@ -744,6 +744,35 @@ class _HomeScreenState extends State<HomeScreen> {
     messenger.showSnackBar(SnackBar(content: Text(l.homeRackAdded)));
   }
 
+  Future<void> _deleteRackGarment(GarmentItem item) async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final danger = context.tokens.danger;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.myGarmentsDeleteTitle),
+        content: Text(l.myGarmentsDeleteBody),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.wardrobeCancel)),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.myGarmentsDelete)),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _rackBusy = true);
+    try {
+      await _garments.delete(item);
+      await _loadMyGarments();
+      if (mounted) messenger.showSnackBar(SnackBar(content: Text(l.homeRackDeleted)));
+    } catch (e) {
+      debugPrint('[Home] Raftaki kıyafet silinemedi: $e');
+      messenger.showSnackBar(SnackBar(content: Text(l.myGarmentsDeleteFailed), backgroundColor: danger));
+    } finally {
+      if (mounted) setState(() => _rackBusy = false);
+    }
+  }
+
   Future<String?> _askCategory() {
     final l = context.l10n;
     return showModalBottomSheet<String>(
@@ -1031,6 +1060,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 busy: _rackBusy,
                 onPressed: () => _selectRackGarment(index),
               ),
+              // Yalnızca kullanıcının kendi eklediği kıyafetler raftan silinebilir
+              if (mine != null)
+                TextButton.icon(
+                  key: const Key('rackDelete'),
+                  onPressed: _rackBusy ? null : () => _deleteRackGarment(mine),
+                  icon: Icon(Icons.delete_outline, size: 18, color: t.danger),
+                  label: Text(l.myGarmentsDelete, style: TextStyle(color: t.danger)),
+                ),
             ],
           ),
         ),
