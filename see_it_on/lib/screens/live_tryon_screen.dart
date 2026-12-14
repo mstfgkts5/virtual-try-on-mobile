@@ -231,7 +231,12 @@ class _LiveTryOnScreenState extends State<LiveTryOnScreen> with WidgetsBindingOb
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
-                      child: ClipRRect(
+                      // Vizör 3:4: sunucu kareyi 3:4 ortadan kırpar; giydirilmiş kare kameranın
+                      // gösterdiği alanla birebir çakışsın (telefon testi: üstte/altta kayık görünüyordu)
+                      child: Center(
+                        child: AspectRatio(
+                        aspectRatio: 3 / 4,
+                        child: ClipRRect(
                         borderRadius: BorderRadius.circular(SeeItOnTokens.radiusLg),
                         child: Stack(
                           fit: StackFit.expand,
@@ -251,6 +256,11 @@ class _LiveTryOnScreenState extends State<LiveTryOnScreen> with WidgetsBindingOb
                             if (_result != null && _selected != null)
                               AnimatedSwitcher(
                                 duration: const Duration(milliseconds: 350),
+                                // Varsayılan düzen çocuğu ortalar ve görsel kendi oranında küçük kalıyordu
+                                layoutBuilder: (current, previous) => Stack(
+                                  fit: StackFit.expand,
+                                  children: [...previous, ?current],
+                                ),
                                 child: Transform(
                                   key: ValueKey(_result.hashCode),
                                   alignment: Alignment.center,
@@ -276,6 +286,8 @@ class _LiveTryOnScreenState extends State<LiveTryOnScreen> with WidgetsBindingOb
                             ),
                           ],
                         ),
+                      ),
+                      ),
                       ),
                     ),
                     const SizedBox(width: 10),
