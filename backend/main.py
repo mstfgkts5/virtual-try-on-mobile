@@ -19,6 +19,11 @@ MAX_UPLOAD_BYTES = 15 * 1024 * 1024
 # tests/live_quality_sweep.py: 480x640 · 6 adım net (~3,8–4,1 sn, şarjda); 8 adım farkı küçük.
 PREVIEW_SIZE = (480, 640)
 PREVIEW_STEPS = 6
+# Telefon testi (2. tur): yüz ve arka plan da 480x640'a inip bulanıklaşıyordu. Model yine 480x640'ta
+# çalışır, sonuç 960 piksel yüksekliğindeki kamera karesine geri yapıştırılır (yalnız kıyafet modelden).
+# tests/live_quality_sweep2/3.py: 576x768 kolları bozdu (uzun kollu kazak kısa kollu), 768x1024 · 4–5 adım
+# 8–12 sn ve daha kötü; tam sonuçta 12/16 adım 8 adımdan görünür farklı değil (+5/+11 sn)
+PREVIEW_CANVAS_HEIGHT = 960
 SPIN_SIZE = (576, 768)  # 360° karelerinde hız öncelikli (12 kare x ~5 sn)
 engine = None  # CatVTONEngine, sunucu açılırken yüklenir
 engine_error = None
@@ -114,14 +119,15 @@ async def process_tryon(
     person = await _read_image(person_image, "Kişi fotoğrafı")
     garment = await _read_image(garment_image, "Kıyafet fotoğrafı")
 
-    # Canlı deneme önizlemesi: DPM++ 3 adım · 384x512 (~1 sn, şarjda); kaydederken tam kalite istenir
+    # Canlı deneme önizlemesi: DPM++ 6 adım · 480x640, net kareye geri yapıştırılır; kaydederken tam kalite
     size = PREVIEW_SIZE if preview else None
     if preview:
         steps = PREVIEW_STEPS
     print(f"[SeeItOn] İstek -> kategori: {category}, adım: {steps}{' (önizleme)' if preview else ''}")
     try:
         output = await asyncio.to_thread(
-            engine.run, person, garment, category, steps, 2.5, seed, size, not preview
+            engine.run, person, garment, category, steps, 2.5, seed, size, not preview,
+            **({"canvas_height": PREVIEW_CANVAS_HEIGHT} if preview else {}),
         )
     except Exception as e:
         print(f"[HATA] Çıkarım hatası: {e}")
@@ -132,7 +138,7 @@ async def process_tryon(
     # orijinal (kırpılmamış) fotoğrafla yaparsa iki görsel üst üste oturmaz
     # Önizleme ağda hızlı gitsin diye küçük JPEG'tir (PNG'nin ~1/10'u); kişi fotoğrafı gerekmez
     result = {
-        "image_base64": _encode(output.image, "JPEG", 85) if preview else _encode(output.image, "PNG"),
+        "image_base64": _encode(output.image, "JPEG", 90) if preview else _encode(output.image, "PNG"),
         "category": output.category,
         "render_time": output.render_time_sec,
         "width": output.image.width,
