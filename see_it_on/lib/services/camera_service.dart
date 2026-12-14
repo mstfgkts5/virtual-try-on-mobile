@@ -150,11 +150,14 @@ class PluginCameraService implements CameraService {
   }
 }
 
-/// `CameraPreview`'in kendini çizdiği en/boy oranı: kamera oranı yatay verilir, telefon dikeyken
-/// eklenti tersini kullanır.
+/// Önizlemenin ekrandaki en/boy oranı. Android kamera oranını yatay verir (4:3, 16:9);
+/// iPhone Safari'de (web) akış zaten dikeydir ve oran 1'den küçük gelir. Telefon dikeyken
+/// dikey (küçük olan), yatayken yatay oran kullanılır; ters çevirmek web'de görüntüyü ~3 kat
+/// yakınlaştırıyordu (telefon testi).
 double previewAspectRatio(double cameraAspectRatio, {required bool landscape}) {
   if (cameraAspectRatio <= 0 || !cameraAspectRatio.isFinite) return 3 / 4;
-  return landscape ? cameraAspectRatio : 1 / cameraAspectRatio;
+  final wide = cameraAspectRatio >= 1 ? cameraAspectRatio : 1 / cameraAspectRatio;
+  return landscape ? wide : 1 / wide;
 }
 
 /// [aspect] oranındaki bir görüntünün [box] alanını tamamen kaplaması için gereken boyut

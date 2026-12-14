@@ -102,6 +102,30 @@ class _LiveTryOnScreenState extends State<LiveTryOnScreen> with WidgetsBindingOb
     }
   }
 
+  bool _switching = false;
+
+  /// Ön/arka kamera değiştirir; çalışan döngü durur, seçili kıyafet varsa yeni kamerayla sürer.
+  Future<void> _switchCamera() async {
+    if (_switching) return;
+    _loopToken++;
+    setState(() {
+      _switching = true;
+      _ready = false;
+      _result = null;
+    });
+    try {
+      await _camera.switchCamera();
+    } catch (e) {
+      debugPrint('[LiveTryOn] Kamera değiştirilemedi: $e');
+    }
+    if (!mounted) return;
+    setState(() {
+      _switching = false;
+      _ready = true;
+    });
+    if (_selected != null) _loop();
+  }
+
   void _toggle(LiveGarment g) {
     setState(() {
       if (_selected?.id == g.id) {
@@ -271,6 +295,20 @@ class _LiveTryOnScreenState extends State<LiveTryOnScreen> with WidgetsBindingOb
                                     key: const ValueKey('live-result'),
                                     fit: BoxFit.cover,
                                     gaplessPlayback: true,
+                                  ),
+                                ),
+                              ),
+                            if (_ready && !_switching && _camera.hasMultipleCameras)
+                              Positioned(
+                                right: 8,
+                                bottom: 8,
+                                child: Material(
+                                  color: Colors.black.withValues(alpha: 0.55),
+                                  shape: const CircleBorder(),
+                                  child: IconButton(
+                                    tooltip: context.l10n.cameraSwitch,
+                                    icon: const Icon(Icons.cameraswitch_outlined, color: Colors.white),
+                                    onPressed: _switchCamera,
                                   ),
                                 ),
                               ),

@@ -9,6 +9,11 @@ void main() {
       expect(previewAspectRatio(4 / 3, landscape: true), closeTo(4 / 3, 1e-9));
     });
 
+    test('iPhone Safari: akış zaten dikey gelirse ters çevrilmez (yakınlaştırma hatası)', () {
+      expect(previewAspectRatio(9 / 16, landscape: false), closeTo(9 / 16, 1e-9));
+      expect(previewAspectRatio(9 / 16, landscape: true), closeTo(16 / 9, 1e-9));
+    });
+
     test('geçersiz oran 3:4 kabul edilir', () {
       expect(previewAspectRatio(0, landscape: false), 3 / 4);
       expect(previewAspectRatio(double.nan, landscape: false), 3 / 4);

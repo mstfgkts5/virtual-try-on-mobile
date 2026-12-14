@@ -287,10 +287,6 @@ class _CameraCaptureScreenState extends State<CameraCaptureScreen> with WidgetsB
           onPressed: () => Navigator.maybePop(context),
         ),
         title: const Text('SeeItOn'),
-        actions: [
-          if (_phase == _Phase.ready && !_switching && _camera.hasMultipleCameras)
-            IconButton(tooltip: l.cameraSwitch, icon: const Icon(Icons.cameraswitch_outlined), onPressed: _switch),
-        ],
       ),
       body: SafeArea(
         top: false,
@@ -383,6 +379,16 @@ class _CameraCaptureScreenState extends State<CameraCaptureScreen> with WidgetsB
                         ),
                       ),
                       _Shutter(onTap: _phase == _Phase.ready && !_switching ? _onShutter : null, label: l.cameraCapture),
+                      // Ön/arka kamera: deklanşörün yanında, kolay görülsün (telefon testi: üst çubukta fark edilmiyordu)
+                      if (_phase == _Phase.ready && !_switching && _camera.hasMultipleCameras)
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: IconButton(
+                            tooltip: l.cameraSwitch,
+                            icon: Icon(Icons.cameraswitch_outlined, color: t.ink, size: 28),
+                            onPressed: _switch,
+                          ),
+                        ),
                     ],
                   ),
                 ),
