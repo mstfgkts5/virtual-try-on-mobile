@@ -87,6 +87,7 @@ void main() {
     await open(tester);
     expect(find.text(l.homeGarmentBack), findsNothing);
     await tapText(tester, l.homeSpinVideo);
+    await tapText(tester, l.homeSpinAddVideo);
     expect(find.text(l.homeSpinSelected), findsOneWidget);
     expect(find.text(l.homeGarmentBack), findsOneWidget);
   });
@@ -98,6 +99,7 @@ void main() {
     await tester.pumpWidget(localized(home(videoBytes: 60 * 1024 * 1024 + 1)));
     await tester.pumpAndSettle();
     await tapText(tester, l.homeSpinVideo);
+    await tapText(tester, l.homeSpinAddVideo);
     expect(find.text(l.homeSpinTooLarge), findsOneWidget);
     expect(find.text(l.homeSpinSelected), findsNothing);
   });
@@ -123,17 +125,19 @@ void main() {
   testWidgets('video ve fotoğraf birbirini temizler', (tester) async {
     await open(tester);
     await tapText(tester, l.homeSpinVideo);
+    await tapText(tester, l.homeSpinAddVideo);
     expect(find.text(l.homeSpinSelected), findsOneWidget);
     await tapText(tester, l.homeGallery); // 1. adımın Galeri düğmesi
     expect(find.text(l.homeSpinSelected), findsNothing);
     await tapText(tester, l.homeSpinVideo);
+    await tapText(tester, l.homeSpinAddVideo);
     expect(find.text(l.homeSpinSelected), findsOneWidget);
   });
 
-  testWidgets('360° dönen manken: video gerekmeden manken dönüşü istenir', (tester) async {
+  testWidgets('360° → Modelde gör: video gerekmeden manken dönüşü istenir', (tester) async {
     await open(tester);
-    await tapText(tester, l.homeMannequin);
-    await tester.tap(find.byKey(const Key('mannequinSpinCard')));
+    await tapText(tester, l.homeSpinVideo);
+    await tester.tap(find.byKey(const Key('spinOnModel')));
     await tester.pumpAndSettle();
     expect(find.text(l.homeSpinMannequinSelected), findsOneWidget);
     expect(find.text(l.homeGarmentBack), findsOneWidget);
@@ -149,10 +153,17 @@ void main() {
     expect(spin.request!.videoBytes, isNull);
   });
 
+  testWidgets('360° düğmesi iki seçenek sunar', (tester) async {
+    await open(tester);
+    await tapText(tester, l.homeSpinVideo);
+    expect(find.text(l.homeSpinOnModel), findsOneWidget);
+    expect(find.text(l.homeSpinAddVideo), findsOneWidget);
+  });
+
   testWidgets('manken dönüşü seçiliyken fotoğraf seçilince dönüş kalkar', (tester) async {
     await open(tester);
-    await tapText(tester, l.homeMannequin);
-    await tester.tap(find.byKey(const Key('mannequinSpinCard')));
+    await tapText(tester, l.homeSpinVideo);
+    await tester.tap(find.byKey(const Key('spinOnModel')));
     await tester.pumpAndSettle();
     expect(find.text(l.homeSpinMannequinSelected), findsOneWidget);
     await tapText(tester, l.homeGallery);
@@ -163,6 +174,7 @@ void main() {
   testWidgets('video varken Üzerimde Gör SpinScreen açar', (tester) async {
     await open(tester);
     await tapText(tester, l.homeSpinVideo);
+    await tapText(tester, l.homeSpinAddVideo);
     await tester.tap(find.text(l.homeGallery).at(1)); // 2. adım: kıyafet
     await tester.pumpAndSettle();
     final tryOn = find.text(l.homeTryOn);
@@ -217,6 +229,8 @@ void main() {
       await tester.ensureVisible(video);
       await tester.tap(video);
       await tester.pumpAndSettle();
+      await tester.tap(find.text(l2.homeSpinAddVideo));
+      await tester.pumpAndSettle();
       expect(find.text(l2.homeSpinSelected), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -241,7 +255,8 @@ void main() {
       expect(find.byKey(const Key('photoWarnings')), findsOneWidget);
       expect(find.text('• ${l.photoWarnSmall}'), findsOneWidget);
       expect(find.text('• ${l.photoWarnBack}'), findsOneWidget);
-      await tapText(tester, l.homeSpinVideo); // video seçilince fotoğraf uyarısı anlamsız
+      await tapText(tester, l.homeSpinVideo);
+      await tapText(tester, l.homeSpinAddVideo); // video seçilince fotoğraf uyarısı anlamsız
       expect(find.byKey(const Key('photoWarnings')), findsNothing);
     });
 

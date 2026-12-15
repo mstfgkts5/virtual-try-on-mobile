@@ -278,7 +278,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _showPickerSheet(
       title: l.homeMannequinPickerTitle,
       hint: l.homeMannequinPickerHint,
-      header: _buildSpinCards,
+      header: _preset == null ? null : _buildPresetCard,
       maxHeightFactor: 0.85,
       maxCrossAxisExtent: 110,
       childAspectRatio: 0.52,
@@ -416,8 +416,89 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
-  void _chooseMannequinSpin(BuildContext sheetContext) {
-    Navigator.pop(sheetContext);
+  // 360° düğmesi iki seçenek sunar: hazır mankende gör (video gerekmez) ya da kendi dönüş videonu ekle
+  void _chooseSpinSource() {
+    final l = context.l10n;
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: context.tokens.paper,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(SeeItOnTokens.radiusLg)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              EditorialHeading(l.spinTitle, size: 22),
+              const HairlineDivider(verticalPadding: 14),
+              _buildSpinOption(ctx,
+                  key: const Key('spinOnModel'),
+                  icon: Icons.accessibility_new,
+                  title: l.homeSpinOnModel,
+                  hint: l.homeSpinMannequinHint,
+                  onTap: _chooseMannequinSpin),
+              const SizedBox(height: 10),
+              _buildSpinOption(ctx,
+                  key: const Key('spinAddVideo'),
+                  icon: Icons.video_library_outlined,
+                  title: l.homeSpinAddVideo,
+                  hint: l.homeSpinHint,
+                  onTap: _pickVideo),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSpinOption(BuildContext sheetContext,
+      {required Key key,
+      required IconData icon,
+      required String title,
+      required String hint,
+      required VoidCallback onTap}) {
+    final t = context.tokens;
+    return Material(
+      color: t.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(SeeItOnTokens.radiusMd),
+        side: BorderSide(color: t.line),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: key,
+        onTap: () {
+          Navigator.pop(sheetContext);
+          onTap();
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Icon(icon, color: t.accent, size: 28),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 2),
+                    Caption(hint, italic: true),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, color: t.muted),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _chooseMannequinSpin() {
     setState(() {
       _personImageBytes = null;
       _personIsUserPhoto = false;
@@ -463,59 +544,6 @@ class _HomeScreenState extends State<HomeScreen> {
       SpinScreen.preset(
         frames: [for (final path in preset.framePaths) AssetImage(path, bundle: bundle)],
         title: preset.title(Localizations.localeOf(context).languageCode),
-      ),
-    );
-  }
-
-  // Manken seçicinin üst kısmı: video gerektirmeyen canlı manken dönüşü + (varsa) hazır set
-  Widget _buildSpinCards(BuildContext sheetContext) => Column(
-        children: [
-          _buildMannequinSpinCard(sheetContext),
-          if (_preset != null) ...[const SizedBox(height: 10), _buildPresetCard(sheetContext)],
-        ],
-      );
-
-  Widget _buildMannequinSpinCard(BuildContext sheetContext) {
-    final t = context.tokens;
-    final l = context.l10n;
-    return Material(
-      color: t.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(SeeItOnTokens.radiusMd),
-        side: BorderSide(color: t.line),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        key: const Key('mannequinSpinCard'),
-        onTap: () => _chooseMannequinSpin(sheetContext),
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: Row(
-            children: [
-              Container(
-                width: 54,
-                height: 72,
-                decoration: BoxDecoration(
-                  color: t.paper,
-                  borderRadius: BorderRadius.circular(SeeItOnTokens.radiusSm),
-                ),
-                child: Icon(Icons.accessibility_new, color: t.accent),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(l.homeSpinMannequin, style: Theme.of(context).textTheme.titleMedium),
-                    const SizedBox(height: 2),
-                    Caption(l.homeSpinMannequinHint, italic: true),
-                  ],
-                ),
-              ),
-              Icon(Icons.threesixty, color: t.accent),
-            ],
-          ),
-        ),
       ),
     );
   }
@@ -948,7 +976,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           _buildCardButton(Icons.photo_library_outlined, l.homeGallery, () => _pickImage(true, ImageSource.gallery)),
                           _buildCardButton(Icons.camera_alt_outlined, l.homeCamera, _openCamera),
                           _buildCardButton(Icons.accessibility_new, l.homeMannequin, _showMannequinPicker),
-                          _buildCardButton(Icons.threesixty, l.homeSpinVideo, _pickVideo),
+                          _buildCardButton(Icons.threesixty, l.homeSpinVideo, _chooseSpinSource),
                           _buildCardButton(Icons.videocam_outlined, l.homeLive, _openLive),
                         ],
                         footer: !_isSpin && _photoWarnings.isNotEmpty ? _buildPhotoWarnings() : null,

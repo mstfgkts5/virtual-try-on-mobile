@@ -603,7 +603,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSpinPreset => 'Ready-made 360° set';
 
   @override
-  String get homeSpinMannequin => '360° turning mannequin';
+  String get homeSpinOnModel => 'See it on a model';
+
+  @override
+  String get homeSpinAddVideo => 'Add a video';
 
   @override
   String get homeSpinMannequinHint =>

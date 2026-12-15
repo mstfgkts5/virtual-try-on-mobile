@@ -605,7 +605,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homeSpinPreset => 'Hazır 360° set';
 
   @override
-  String get homeSpinMannequin => '360° dönen manken';
+  String get homeSpinOnModel => 'Modelde gör';
+
+  @override
+  String get homeSpinAddVideo => 'Video ekle';
 
   @override
   String get homeSpinMannequinHint =>

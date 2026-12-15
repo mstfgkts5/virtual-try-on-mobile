@@ -1142,11 +1142,17 @@ abstract class AppLocalizations {
   /// **'Hazır 360° set'**
   String get homeSpinPreset;
 
-  /// No description provided for @homeSpinMannequin.
+  /// No description provided for @homeSpinOnModel.
   ///
   /// In tr, this message translates to:
-  /// **'360° dönen manken'**
-  String get homeSpinMannequin;
+  /// **'Modelde gör'**
+  String get homeSpinOnModel;
+
+  /// No description provided for @homeSpinAddVideo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Video ekle'**
+  String get homeSpinAddVideo;
 
   /// No description provided for @homeSpinMannequinHint.
   ///
