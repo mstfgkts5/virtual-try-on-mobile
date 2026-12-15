@@ -17,6 +17,19 @@ alter table public.wardrobe
 
 alter table public.wardrobe alter column created_at set default now();
 
+-- Kullanıcı silinince kombinleri de silinsin. Panelde oluşturulan tablodaki bağ "on delete" olmadan
+-- kurulmuştu ve Authentication → Users'tan hesap silme "Database error deleting user" veriyordu
+-- (eski test hesabı silinirken bulundu). Bağ yalnızca user_id uuid ise kurulur.
+do $$
+begin
+  if (select data_type from information_schema.columns
+      where table_schema = 'public' and table_name = 'wardrobe' and column_name = 'user_id') = 'uuid' then
+    alter table public.wardrobe drop constraint if exists wardrobe_user_id_fkey;
+    alter table public.wardrobe
+      add constraint wardrobe_user_id_fkey foreign key (user_id) references auth.users (id) on delete cascade;
+  end if;
+end $$;
+
 -- 2) Satır düzeyi güvenlik (RLS) ------------------------------------------------
 -- user_id uuid ya da text olabilir; ikisinde de çalışsın diye metin olarak karşılaştırılır
 alter table public.wardrobe enable row level security;
