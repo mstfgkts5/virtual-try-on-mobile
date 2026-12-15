@@ -88,6 +88,22 @@ void main() {
     expect(find.text(l.spinPlay), findsOneWidget);
   });
 
+  testWidgets('ara kareler görüntüleyicide gösterilmez (hep net ana kareler)', (tester) async {
+    final done = SpinStatus.fromJson({
+      'status': 'done',
+      'total': 4,
+      'done': 4,
+      'frames': [
+        for (var i = 0; i < 4; i++)
+          {'index': i, 'view': 'front', 'kind': i.isOdd ? 'tween' : 'key', 'image_base64': base64Encode(_png)},
+      ],
+    });
+    final api = FakeSpinApi([done]);
+    await tester.pumpWidget(localized(live(api)));
+    await settle(tester);
+    expect(tester.widget<SpinViewer>(find.byType(SpinViewer)).frames, hasLength(2));
+  });
+
   testWidgets('since ile yalnızca yeni kareler istenir', (tester) async {
     final api = FakeSpinApi([status('running', 1), status('running', 3, from: 1), status('done', 8, from: 3)]);
     await tester.pumpWidget(localized(live(api)));

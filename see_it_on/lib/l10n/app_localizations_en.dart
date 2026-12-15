@@ -591,7 +591,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spinStarting => 'Uploading the video…';
 
   @override
-  String get homeSpinVideo => 'Turn video';
+  String get homeSpinVideo => '360° Spin';
 
   @override
   String get homeSpinSelected => '360° spin video';
@@ -601,6 +601,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeSpinPreset => 'Ready-made 360° set';
+
+  @override
+  String get homeSpinOnModelFemale => 'See it on a model · Woman';
+
+  @override
+  String get homeSpinOnModelMale => 'See it on a model · Man';
+
+  @override
+  String get homeSpinAddVideo => 'Add a video';
+
+  @override
+  String get homeSpinMannequinHint =>
+      'No video needed: your chosen garment is put on a turning mannequin';
+
+  @override
+  String get homeSpinMannequinFemale => '360° female mannequin';
+
+  @override
+  String get homeSpinMannequinMale => '360° male mannequin';
 
   @override
   String get homeSpinHint =>
