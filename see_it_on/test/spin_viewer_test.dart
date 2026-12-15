@@ -50,16 +50,29 @@ void main() {
     expect(c.isPlaying, isFalse);
   });
 
-  testWidgets('play tam turu 4 saniyede bitirir', (tester) async {
+  testWidgets('play kare kare ilerler, her karede net bekler ve turu bitirir', (tester) async {
     final c = await pumpViewer(tester, 8);
     c.play();
     await tester.pump();
     expect(c.isPlaying, isTrue);
+    // Kare başına 0,9 sn: 2,0 sn'de 3. karede (konum 2) bekliyor, karışım yok
     await tester.pump(const Duration(seconds: 2));
-    expect(c.position, closeTo(4, 0.3));
-    await tester.pump(const Duration(milliseconds: 2100));
+    expect(c.position, closeTo(2, 0.001));
+    // 2,6 sn'de 2→3 geçişinin ortası
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(c.position, greaterThan(2.1));
+    expect(c.position, lessThan(2.9));
+    await tester.pump(const Duration(milliseconds: 4700)); // 8 x 0,9 = 7,2 sn
     expect(c.isPlaying, isFalse);
     expect(c.position, closeTo(0, 0.05));
+  });
+
+  testWidgets('bırakınca en yakın kareye oturur (yarım kare kalmaz)', (tester) async {
+    final c = await pumpViewer(tester, 8);
+    await tester.timedDrag(find.byType(SpinViewer), const Offset(-70, 0), const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(c.position, closeTo(c.position.roundToDouble(), 0.001));
+    expect(c.position, closeTo(1, 0.001)); // 70 px = 1,4 kare → 1
   });
 
   testWidgets('kare eklenince konum korunur', (tester) async {
@@ -85,6 +98,7 @@ void main() {
     expect(later, greaterThan(atRelease));
     await tester.pumpAndSettle();
     final settled = c.position;
+    expect(settled, closeTo(settled.roundToDouble(), 0.001)); // tam kareye oturur
     await tester.pump(const Duration(milliseconds: 300));
     expect(c.position, settled); // sonunda durur
   });
@@ -105,10 +119,10 @@ void main() {
     final c = await pumpViewer(tester, 48);
     await tester.fling(find.byType(SpinViewer), const Offset(-100, 0), 1500);
     await tester.pump(const Duration(milliseconds: 50));
-    final start = c.position;
+    final start = c.position.roundToDouble() % 48;
     c.play();
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 4100));
+    await tester.pump(const Duration(milliseconds: 48 * 900 + 100));
     expect(c.isPlaying, isFalse);
     expect(c.position, closeTo(start, 0.05));
   });
@@ -118,7 +132,9 @@ void main() {
     await tester.fling(find.byType(SpinViewer), const Offset(-100, 0), 1500);
     await tester.pump(const Duration(milliseconds: 50));
     c.stop();
+    await tester.pumpAndSettle();
     final held = c.position;
+    expect(held, closeTo(held.roundToDouble(), 0.001)); // durunca tam kareye oturur
     await tester.pump(const Duration(milliseconds: 300));
     expect(c.position, held);
   });

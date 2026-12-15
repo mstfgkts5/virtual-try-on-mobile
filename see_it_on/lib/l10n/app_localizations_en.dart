@@ -591,7 +591,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get spinStarting => 'Uploading the video…';
 
   @override
-  String get homeSpinVideo => 'Turn video';
+  String get homeSpinVideo => '360° Spin';
 
   @override
   String get homeSpinSelected => '360° spin video';

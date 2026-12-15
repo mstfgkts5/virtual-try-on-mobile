@@ -52,7 +52,10 @@ class _SpinScreenState extends State<SpinScreen> {
   String? _error;
 
   bool get _isLive => widget.request != null;
-  List<ImageProvider> get _shown => widget.presetFrames ?? _images;
+  // Görüntüleyicide yalnızca giydirilmiş ana kareler: RIFE ara kareleri büyük açı farkında (yan→arka)
+  // bulanık/hayaletli çıkıyordu (telefon testi). Ara kareler yine gelir ama gösterilmez.
+  final _keyImages = <ImageProvider>[];
+  List<ImageProvider> get _shown => widget.presetFrames ?? _keyImages;
 
   @override
   void initState() {
@@ -91,6 +94,7 @@ class _SpinScreenState extends State<SpinScreen> {
       _error = null;
       _frames.clear();
       _images.clear();
+      _keyImages.clear();
     });
     _start();
   }
@@ -108,7 +112,9 @@ class _SpinScreenState extends State<SpinScreen> {
         for (final f in s.frames) {
           if (f.index == _frames.length) {
             _frames.add(f);
-            _images.add(MemoryImage(f.bytes));
+            final image = MemoryImage(f.bytes);
+            _images.add(image);
+            if (!f.isTween) _keyImages.add(image);
           }
         }
         if (s.state == SpinState.failed) {

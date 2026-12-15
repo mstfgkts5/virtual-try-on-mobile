@@ -1121,7 +1121,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeSpinVideo.
   ///
   /// In tr, this message translates to:
-  /// **'Dönüş videosu'**
+  /// **'360° Dönüş'**
   String get homeSpinVideo;
 
   /// No description provided for @homeSpinSelected.

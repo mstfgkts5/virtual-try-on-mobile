@@ -593,7 +593,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get spinStarting => 'Video gönderiliyor…';
 
   @override
-  String get homeSpinVideo => 'Dönüş videosu';
+  String get homeSpinVideo => '360° Dönüş';
 
   @override
   String get homeSpinSelected => '360° dönüş videosu';

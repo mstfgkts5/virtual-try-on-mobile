@@ -40,6 +40,8 @@ class SpinViewerController extends ChangeNotifier {
 /// Dönüş kareleri: parmakla sağa sola sürükledikçe kişi kendi etrafında döner.
 /// Genişliğin tamamı kadar sürükleme = tam tur; komşu kareler arasında saydamlıkla geçiş yapılır.
 /// Hızlıca kaydırıp bırakınca dönüş sürtünmeyle yavaşlayarak durur; dokununca hemen durur.
+/// Görüntü hep net kalsın diye (telefon testi): bırakınca en yakın kareye oturur, "Döndür" her
+/// karede bekleyip kısa bir geçişle sonrakine geçer (iki karenin karışımı ekranda kalmaz).
 class SpinViewer extends StatefulWidget {
   const SpinViewer({super.key, required this.frames, this.controller});
 
@@ -51,10 +53,16 @@ class SpinViewer extends StatefulWidget {
 }
 
 class _SpinViewerState extends State<SpinViewer> with TickerProviderStateMixin {
-  static const _turnDuration = Duration(seconds: 4);
+  static const perFrame = Duration(milliseconds: 900); // "Döndür"de kare başına süre
+  static const _fade = 0.3; // kare süresinin son %30'u sonraki kareye geçiş
 
   late SpinViewerController _controller = widget.controller ?? SpinViewerController();
-  late final AnimationController _anim = AnimationController(vsync: this, duration: _turnDuration);
+  late final AnimationController _anim = AnimationController(vsync: this);
+  // Bırakınca en yakın kareye kısa kayış
+  late final AnimationController _snap =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 220));
+  double _snapFrom = 0, _snapTo = 0;
+  int _playCount = 0;
   // Fırlatma eylemsizliği: konum (kare cinsinden) sürtünmeli bir simülasyonla ilerler
   late final AnimationController _fling = AnimationController.unbounded(vsync: this);
   static const _friction = 0.12; // küçüldükçe daha çabuk durur
@@ -64,7 +72,17 @@ class _SpinViewerState extends State<SpinViewer> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     _attach();
-    _anim.addListener(() => _controller._set(_playFrom + _anim.value * widget.frames.length));
+    _anim.addListener(() {
+      final raw = _anim.value * _playCount;
+      final k = raw.floor();
+      final f = raw - k;
+      final step = f < 1 - _fade ? 0.0 : Curves.easeInOut.transform((f - (1 - _fade)) / _fade);
+      _controller._set(_playFrom + k + step);
+    });
+    _snap.addListener(() {
+      final v = Curves.easeOut.transform(_snap.value);
+      _controller._set(_snapFrom + (_snapTo - _snapFrom) * v);
+    });
     _fling.addListener(() => _controller._set(_fling.value));
     _anim.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
@@ -83,16 +101,31 @@ class _SpinViewerState extends State<SpinViewer> with TickerProviderStateMixin {
 
   void _play() {
     _fling.stop(); // fırlatma ile oynatma aynı anda konumu yazmasın
-    _playFrom = _controller.position;
+    _snap.stop();
+    _playCount = widget.frames.length;
+    _playFrom = _controller.position.roundToDouble();
+    _anim.duration = perFrame * _playCount;
     _controller._setPlaying(true);
     _anim.forward(from: 0);
   }
 
+  void _snapToNearest() {
+    if (widget.frames.length < 2 || !mounted) return;
+    final from = _controller.position;
+    final to = from.roundToDouble();
+    if ((to - from).abs() < 0.001) return;
+    _snapFrom = from;
+    _snapTo = to;
+    _snap.forward(from: 0);
+  }
+
   void _stopPlaying() {
     _fling.stop();
-    if (!_anim.isAnimating) return;
-    _anim.stop();
-    _controller._setPlaying(false);
+    if (_anim.isAnimating) {
+      _anim.stop();
+      _controller._setPlaying(false);
+    }
+    _snapToNearest();
   }
 
   @override
@@ -108,6 +141,7 @@ class _SpinViewerState extends State<SpinViewer> with TickerProviderStateMixin {
   @override
   void dispose() {
     _anim.dispose();
+    _snap.dispose();
     _fling.dispose();
     _controller
       .._start = null
@@ -118,7 +152,11 @@ class _SpinViewerState extends State<SpinViewer> with TickerProviderStateMixin {
 
   void _onTouch() {
     _fling.stop();
-    _stopPlaying();
+    _snap.stop();
+    if (_anim.isAnimating) {
+      _anim.stop();
+      _controller._setPlaying(false);
+    }
   }
 
   void _onDragEnd(DragEndDetails d, double width) {
@@ -126,16 +164,23 @@ class _SpinViewerState extends State<SpinViewer> with TickerProviderStateMixin {
     if (n < 2 || width <= 0) return;
     // px/sn → kare/sn; sola kaydırma ileri
     final velocity = -d.velocity.pixelsPerSecond.dx / width * n;
-    if (velocity.abs() < 0.5) return;
+    if (velocity.abs() < 0.5) {
+      _snapToNearest();
+      return;
+    }
     _fling.value = _controller.position;
-    _fling.animateWith(FrictionSimulation(_friction, _controller.position, velocity));
+    _fling.animateWith(FrictionSimulation(_friction, _controller.position, velocity)).whenComplete(_snapToNearest);
   }
 
   void _onDrag(DragUpdateDetails d, double width) {
     final n = widget.frames.length;
     if (n < 2 || width <= 0) return;
     _fling.stop();
-    _stopPlaying();
+    _snap.stop();
+    if (_anim.isAnimating) {
+      _anim.stop();
+      _controller._setPlaying(false);
+    }
     // Sola sürükleme saat yönünde ilerletir
     _controller._set(_controller.position - d.delta.dx / width * n);
   }
@@ -149,6 +194,7 @@ class _SpinViewerState extends State<SpinViewer> with TickerProviderStateMixin {
         onHorizontalDragDown: (_) => _onTouch(),
         onHorizontalDragUpdate: (d) => _onDrag(d, constraints.maxWidth),
         onHorizontalDragEnd: (d) => _onDragEnd(d, constraints.maxWidth),
+        onHorizontalDragCancel: _snapToNearest,
         child: ListenableBuilder(
           listenable: _controller,
           builder: (context, _) {
