@@ -111,6 +111,47 @@ def test_get_unknown_404(api):
     assert client.get("/api/v1/spin/nope").status_code == 404
 
 
+def post_mannequin(client, **data):
+    files = {"garment_front": ("front.png", png_bytes(), "image/png")}
+    return client.post("/api/v1/spin", files=files, data={"category": "upper", "person_set": "mannequin", **data})
+
+
+def test_post_mannequin_set_without_video(api, tmp_path, monkeypatch):
+    client, manager = api
+    for name in ("01_front34.png", "02_side.png", "03_back.png"):
+        Image.new("RGB", (60, 80), "white").save(tmp_path / name)
+    monkeypatch.setattr(main, "SPIN_PERSON_DIR", str(tmp_path))
+    r = post_mannequin(client)
+    assert r.status_code == 200, r.text
+    # ön34, yan, arka + aynalanmış yan, ön34 = 5 ana kare; frames parametresi yok sayılır
+    assert r.json()["total"] == 5
+    assert post_mannequin(client, frames="99").json()["total"] == 5
+
+
+def test_mannequin_turn_mirrors_half_turn(tmp_path):
+    for i, c in enumerate(["red", "green", "blue"]):
+        im = Image.new("RGB", (60, 80), c)
+        im.paste((0, 0, 0), (0, 0, 30, 80))  # sol yarı siyah: aynalanınca sağa geçer
+        im.save(tmp_path / f"0{i}.png")
+    views = main.mannequin_turn(str(tmp_path))
+    assert len(views) == 5 and all(v.size == (768, 1024) for v in views)
+    # sıra: ön34(kırmızı), yan(yeşil), arka(mavi), yan'(yeşil, aynalı), ön34'(kırmızı, aynalı)
+    assert views[1].getpixel((100, 512)) == (0, 0, 0) and views[3].getpixel((100, 512))[1] > 100
+    assert views[3].getpixel((700, 512)) == (0, 0, 0)
+    assert views[4].getpixel((100, 512))[0] > 200 and views[4].getpixel((700, 512)) == (0, 0, 0)
+
+
+def test_post_without_video_or_set_400(api):
+    client, _ = api
+    files = {"garment_front": ("front.png", png_bytes(), "image/png")}
+    assert client.post("/api/v1/spin", files=files, data={"category": "upper"}).status_code == 400
+    assert post_mannequin(client, person_set="robot").status_code == 400
+
+
+def test_bundled_mannequin_views_exist():
+    assert len(main.mannequin_turn()) == 5
+
+
 def test_delete_unknown_404(api):
     client, _ = api
     assert client.delete("/api/v1/spin/nope").status_code == 404

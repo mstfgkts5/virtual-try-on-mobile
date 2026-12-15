@@ -169,10 +169,13 @@ class ApiService {
   /// 360° dönüş işini başlatır; iş numarasını döner. Video yüklemesi büyük olabilir.
   Future<String> startSpin(SpinRequest request) async {
     final multipart = http.MultipartRequest('POST', Uri.parse('$_baseUrl/api/v1/spin'))
-      ..files.add(http.MultipartFile.fromBytes('video', request.videoBytes, filename: request.videoName))
       ..files.add(http.MultipartFile.fromBytes('garment_front', request.garmentFront, filename: 'front.jpg'))
       ..fields['category'] = request.category.toLowerCase()
       ..fields['frames'] = '${request.frames}';
+    if (request.videoBytes != null) {
+      multipart.files.add(http.MultipartFile.fromBytes('video', request.videoBytes!, filename: request.videoName));
+    }
+    if (request.personSet != null) multipart.fields['person_set'] = request.personSet!;
     if (request.garmentBack != null) {
       multipart.files.add(http.MultipartFile.fromBytes('garment_back', request.garmentBack!, filename: 'back.jpg'));
     }

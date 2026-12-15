@@ -1,5 +1,6 @@
 import asyncio
 import base64
+import glob
 import io
 import os
 import sys
@@ -7,7 +8,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 import spin_frames
 from spin_jobs import SpinJobManager
@@ -24,6 +25,8 @@ PREVIEW_STEPS = 6
 # tests/live_quality_sweep2/3.py: 576x768 kolları bozdu (uzun kollu kazak kısa kollu), 768x1024 · 4–5 adım
 # 8–12 sn ve daha kötü; tam sonuçta 12/16 adım 8 adımdan görünür farklı değil (+5/+11 sn)
 PREVIEW_CANVAS_HEIGHT = 960
+# Hazır manken dönüşü (video gerekmez): ön 3/4, yan, arka görselleri; aynalanarak tam tura tamamlanır
+SPIN_PERSON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "spin_person")
 SPIN_SIZE = (576, 768)  # 360° karelerinde hız öncelikli (12 kare x ~5 sn)
 engine = None  # CatVTONEngine, sunucu açılırken yüklenir
 engine_error = None
@@ -171,34 +174,56 @@ def _require_engine() -> None:
         raise HTTPException(status_code=503, detail=engine_error or "Model henüz yükleniyor, birazdan tekrar deneyin.")
 
 
+def mannequin_turn(folder: str | None = None) -> list[Image.Image]:
+    """Hazır manken dönüşü: klasördeki görseller ada göre (ön 3/4, yan, arka), ardından son kare hariç
+    aynalanmış kopyaları ters sırada (yan', ön 3/4') eklenir; tools/make_spin_set.py --mirror ile aynı tur."""
+    folder = folder or SPIN_PERSON_DIR
+    paths = sorted(p for p in glob.glob(os.path.join(folder, "*")) if p.lower().endswith((".png", ".jpg", ".jpeg")))
+    if not paths:
+        raise HTTPException(status_code=500, detail="Hazır manken dönüş görselleri bulunamadı.")
+    views = [ImageOps.fit(Image.open(p).convert("RGB"), (768, 1024), method=Image.LANCZOS) for p in paths]
+    return views + [v.transpose(Image.FLIP_LEFT_RIGHT) for v in reversed(views[:-1])]
+
+
 @app.post("/api/v1/spin")
 async def start_spin(
-    video: UploadFile = File(...),
+    video: UploadFile | None = File(None),
     garment_front: UploadFile = File(...),
     garment_back: UploadFile | None = File(None),
     category: str = Form("upper"),
     frames: int = Form(12),
+    person_set: str | None = Form(None),
 ):
-    """360° dönüş: videodan `frames` kare alınır, her biri sırayla giydirilir; iş numarası döner."""
+    """360° dönüş: videodan `frames` kare alınır (ya da person_set=mannequin ile hazır manken dönüşü
+    kullanılır), her biri sırayla giydirilir; iş numarası döner."""
     _require_engine()
     try:
         engine.normalize_category(category)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    if not 4 <= frames <= 16:
+    if person_set not in (None, "", "mannequin"):
+        raise HTTPException(status_code=400, detail="person_set yalnızca 'mannequin' olabilir.")
+    if person_set != "mannequin" and not 4 <= frames <= 16:
         raise HTTPException(status_code=400, detail="frames 4 ile 16 arasında olmalı.")
 
-    data = await video.read()
-    if not data:
-        raise HTTPException(status_code=400, detail="Video boş yüklendi.")
-    if len(data) > spin_frames.MAX_VIDEO_BYTES:
-        raise HTTPException(status_code=400, detail="Video 60 MB sınırını aşıyor.")
+    data = None
+    if person_set != "mannequin":
+        if video is None:
+            raise HTTPException(status_code=400, detail="Dönüş videosu ya da hazır manken seçilmeli.")
+        data = await video.read()
+        if not data:
+            raise HTTPException(status_code=400, detail="Video boş yüklendi.")
+        if len(data) > spin_frames.MAX_VIDEO_BYTES:
+            raise HTTPException(status_code=400, detail="Video 60 MB sınırını aşıyor.")
     front = (await _read_image(garment_front, "Kıyafet ön görseli")).convert("RGB")
     back = (await _read_image(garment_back, "Kıyafet arka görseli")).convert("RGB") if garment_back else None
-    try:
-        people = await asyncio.to_thread(spin_frames.extract_frames, data, frames)
-    except spin_frames.VideoError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+    if data is None:
+        people = await asyncio.to_thread(mannequin_turn)
+    else:
+        try:
+            people = await asyncio.to_thread(spin_frames.extract_frames, data, frames)
+        except spin_frames.VideoError as e:
+            raise HTTPException(status_code=400, detail=str(e))
 
     job_id = spin_manager.submit(people, front, back, category)
     print(f"[SeeItOn] Dönüş işi {job_id[:8]} -> {len(people)} kare, kategori: {category}, arka görsel: {back is not None}")

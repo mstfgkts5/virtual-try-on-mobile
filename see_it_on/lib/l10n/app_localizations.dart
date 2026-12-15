@@ -1142,6 +1142,24 @@ abstract class AppLocalizations {
   /// **'Hazır 360° set'**
   String get homeSpinPreset;
 
+  /// No description provided for @homeSpinMannequin.
+  ///
+  /// In tr, this message translates to:
+  /// **'360° dönen manken'**
+  String get homeSpinMannequin;
+
+  /// No description provided for @homeSpinMannequinHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Video gerekmez: seçtiğin kıyafet dönen mankene giydirilir'**
+  String get homeSpinMannequinHint;
+
+  /// No description provided for @homeSpinMannequinSelected.
+  ///
+  /// In tr, this message translates to:
+  /// **'360° manken dönüşü'**
+  String get homeSpinMannequinSelected;
+
   /// No description provided for @homeSpinHint.
   ///
   /// In tr, this message translates to:

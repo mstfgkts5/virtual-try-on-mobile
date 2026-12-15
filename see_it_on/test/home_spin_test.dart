@@ -130,6 +130,36 @@ void main() {
     expect(find.text(l.homeSpinSelected), findsOneWidget);
   });
 
+  testWidgets('360° dönen manken: video gerekmeden manken dönüşü istenir', (tester) async {
+    await open(tester);
+    await tapText(tester, l.homeMannequin);
+    await tester.tap(find.byKey(const Key('mannequinSpinCard')));
+    await tester.pumpAndSettle();
+    expect(find.text(l.homeSpinMannequinSelected), findsOneWidget);
+    expect(find.text(l.homeGarmentBack), findsOneWidget);
+    await tester.tap(find.text(l.homeGallery).at(1)); // 2. adım: kıyafet
+    await tester.pumpAndSettle();
+    final tryOn = find.text(l.homeTryOn);
+    await tester.ensureVisible(tryOn);
+    await tester.tap(tryOn);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    final spin = tester.widget<SpinScreen>(find.byType(SpinScreen));
+    expect(spin.request!.personSet, 'mannequin');
+    expect(spin.request!.videoBytes, isNull);
+  });
+
+  testWidgets('manken dönüşü seçiliyken fotoğraf seçilince dönüş kalkar', (tester) async {
+    await open(tester);
+    await tapText(tester, l.homeMannequin);
+    await tester.tap(find.byKey(const Key('mannequinSpinCard')));
+    await tester.pumpAndSettle();
+    expect(find.text(l.homeSpinMannequinSelected), findsOneWidget);
+    await tapText(tester, l.homeGallery);
+    expect(find.text(l.homeSpinMannequinSelected), findsNothing);
+    expect(find.text(l.homeGarmentBack), findsNothing);
+  });
+
   testWidgets('video varken Üzerimde Gör SpinScreen açar', (tester) async {
     await open(tester);
     await tapText(tester, l.homeSpinVideo);

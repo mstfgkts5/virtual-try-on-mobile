@@ -603,6 +603,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeSpinPreset => 'Ready-made 360° set';
 
   @override
+  String get homeSpinMannequin => '360° turning mannequin';
+
+  @override
+  String get homeSpinMannequinHint =>
+      'No video needed: your chosen garment is put on a turning mannequin';
+
+  @override
+  String get homeSpinMannequinSelected => '360° mannequin turn';
+
+  @override
   String get homeSpinHint =>
       'Keep your feet in place and turn slowly (10–20 s)';
 

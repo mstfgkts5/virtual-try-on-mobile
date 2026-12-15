@@ -52,19 +52,28 @@ class SpinStatus {
       );
 }
 
-/// Dönüş işi isteği: video + kıyafetin önü (+ isteğe bağlı arkası).
+/// Dönüş işi isteği: video (ya da sunucudaki hazır manken dönüşü) + kıyafetin önü (+ isteğe bağlı arkası).
 class SpinRequest {
   const SpinRequest({
-    required this.videoBytes,
-    required this.videoName,
+    this.videoBytes,
+    this.videoName = 'turn.mp4',
     required this.garmentFront,
     this.garmentBack,
     this.category = 'upper',
     this.frames = 12, // ana kare; backend aralarına RIFE ara kareleri ekler
-  });
+    this.personSet,
+  }) : assert(videoBytes != null || personSet != null);
 
-  final Uint8List videoBytes;
+  /// Sunucudaki hazır manken dönüşü: video gerekmez (ön 3/4, yan, arka + aynaları = 5 ana kare).
+  const SpinRequest.mannequin({required this.garmentFront, this.garmentBack, this.category = 'upper'})
+      : videoBytes = null,
+        videoName = 'turn.mp4',
+        frames = 5,
+        personSet = 'mannequin';
+
+  final Uint8List? videoBytes;
   final String videoName;
+  final String? personSet; // 'mannequin' | null
   final Uint8List garmentFront;
   final Uint8List? garmentBack;
   final String category;

@@ -58,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _checkPhoto() {
     final bytes = _personImageBytes;
     final seq = ++_checkSeq;
-    if (!_personIsUserPhoto || bytes == null || _videoBytes != null) {
+    if (!_personIsUserPhoto || bytes == null || _isSpin) {
       if (_photoWarnings.isNotEmpty) setState(() => _photoWarnings = const []);
       return;
     }
@@ -71,6 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _setUserPhoto(Uint8List bytes) {
     setState(() {
       _videoBytes = null;
+      _spinMannequin = false;
       _personImageBytes = bytes;
       _personIsUserPhoto = true;
       _mannequinId = null;
@@ -82,6 +83,9 @@ class _HomeScreenState extends State<HomeScreen> {
   // 360° dönüş: kişi fotoğrafı yerine dönüş videosu; ikisi birden seçili olmaz
   Uint8List? _videoBytes;
   String _videoName = 'turn.mp4';
+  // Video yerine sunucudaki hazır manken dönüşü (telefon testinde her seferinde video çekmek zordu)
+  bool _spinMannequin = false;
+  bool get _isSpin => _videoBytes != null || _spinMannequin;
   Uint8List? _garmentBackBytes;
   SpinPreset? _preset;
   bool _presetLoaded = false;
@@ -274,7 +278,7 @@ class _HomeScreenState extends State<HomeScreen> {
     _showPickerSheet(
       title: l.homeMannequinPickerTitle,
       hint: l.homeMannequinPickerHint,
-      header: _preset == null ? null : _buildPresetCard,
+      header: _buildSpinCards,
       maxHeightFactor: 0.85,
       maxCrossAxisExtent: 110,
       childAspectRatio: 0.52,
@@ -298,6 +302,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       if (isPerson) {
         _videoBytes = null;
+        _spinMannequin = false;
         _personImageBytes = data.buffer.asUint8List();
         _personIsUserPhoto = false;
         _mannequinId = _assetId(assetPath);
@@ -406,7 +411,21 @@ class _HomeScreenState extends State<HomeScreen> {
       _photoWarnings = const [];
       _checkSeq++;
       _videoBytes = bytes;
+      _spinMannequin = false;
       _videoName = file.name.isEmpty ? 'turn.mp4' : file.name;
+    });
+  }
+
+  void _chooseMannequinSpin(BuildContext sheetContext) {
+    Navigator.pop(sheetContext);
+    setState(() {
+      _personImageBytes = null;
+      _personIsUserPhoto = false;
+      _mannequinId = null;
+      _photoWarnings = const [];
+      _checkSeq++;
+      _videoBytes = null;
+      _spinMannequin = true;
     });
   }
 
@@ -444,6 +463,59 @@ class _HomeScreenState extends State<HomeScreen> {
       SpinScreen.preset(
         frames: [for (final path in preset.framePaths) AssetImage(path, bundle: bundle)],
         title: preset.title(Localizations.localeOf(context).languageCode),
+      ),
+    );
+  }
+
+  // Manken seçicinin üst kısmı: video gerektirmeyen canlı manken dönüşü + (varsa) hazır set
+  Widget _buildSpinCards(BuildContext sheetContext) => Column(
+        children: [
+          _buildMannequinSpinCard(sheetContext),
+          if (_preset != null) ...[const SizedBox(height: 10), _buildPresetCard(sheetContext)],
+        ],
+      );
+
+  Widget _buildMannequinSpinCard(BuildContext sheetContext) {
+    final t = context.tokens;
+    final l = context.l10n;
+    return Material(
+      color: t.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(SeeItOnTokens.radiusMd),
+        side: BorderSide(color: t.line),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        key: const Key('mannequinSpinCard'),
+        onTap: () => _chooseMannequinSpin(sheetContext),
+        child: Padding(
+          padding: const EdgeInsets.all(10),
+          child: Row(
+            children: [
+              Container(
+                width: 54,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: t.paper,
+                  borderRadius: BorderRadius.circular(SeeItOnTokens.radiusSm),
+                ),
+                child: Icon(Icons.accessibility_new, color: t.accent),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.homeSpinMannequin, style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 2),
+                    Caption(l.homeSpinMannequinHint, italic: true),
+                  ],
+                ),
+              ),
+              Icon(Icons.threesixty, color: t.accent),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -531,22 +603,28 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onTryOnPressed(BuildContext context) {
-    if (_videoBytes != null && _garmentImageBytes != null) {
+    if (_isSpin && _garmentImageBytes != null) {
       pushEditorial(
         context,
         SpinScreen.live(
-          request: SpinRequest(
-            videoBytes: _videoBytes!,
-            videoName: _videoName,
-            garmentFront: _garmentImageBytes!,
-            garmentBack: _garmentBackBytes,
-            category: _category,
-          ),
+          request: _spinMannequin
+              ? SpinRequest.mannequin(
+                  garmentFront: _garmentImageBytes!,
+                  garmentBack: _garmentBackBytes,
+                  category: _category,
+                )
+              : SpinRequest(
+                  videoBytes: _videoBytes!,
+                  videoName: _videoName,
+                  garmentFront: _garmentImageBytes!,
+                  garmentBack: _garmentBackBytes,
+                  category: _category,
+                ),
         ),
       );
       return;
     }
-    if ((_personImageBytes == null && _videoBytes == null) || _garmentImageBytes == null) {
+    if ((_personImageBytes == null && !_isSpin) || _garmentImageBytes == null) {
       final t = context.tokens;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -558,7 +636,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  _personImageBytes == null && _videoBytes == null ? context.l10n.homeNeedPerson : context.l10n.homeNeedGarment,
+                  _personImageBytes == null && !_isSpin ? context.l10n.homeNeedPerson : context.l10n.homeNeedGarment,
                   style: TextStyle(color: t.paper, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -855,9 +933,17 @@ class _HomeScreenState extends State<HomeScreen> {
                         title: l.homeStepPerson,
                         isPerson: true,
                         imageBytes: _personImageBytes,
-                        icon: _videoBytes != null ? Icons.threesixty : Icons.add_a_photo_outlined,
-                        mainText: _videoBytes != null ? l.homeSpinSelected : l.homeUploadPhoto,
-                        subText: _videoBytes != null ? l.homeSpinHint : l.homeUploadPhotoHint,
+                        icon: _isSpin ? Icons.threesixty : Icons.add_a_photo_outlined,
+                        mainText: _spinMannequin
+                            ? l.homeSpinMannequinSelected
+                            : _videoBytes != null
+                                ? l.homeSpinSelected
+                                : l.homeUploadPhoto,
+                        subText: _spinMannequin
+                            ? l.homeSpinMannequinHint
+                            : _videoBytes != null
+                                ? l.homeSpinHint
+                                : l.homeUploadPhotoHint,
                         buttons: [
                           _buildCardButton(Icons.photo_library_outlined, l.homeGallery, () => _pickImage(true, ImageSource.gallery)),
                           _buildCardButton(Icons.camera_alt_outlined, l.homeCamera, _openCamera),
@@ -865,7 +951,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           _buildCardButton(Icons.threesixty, l.homeSpinVideo, _pickVideo),
                           _buildCardButton(Icons.videocam_outlined, l.homeLive, _openLive),
                         ],
-                        footer: _videoBytes == null && _photoWarnings.isNotEmpty ? _buildPhotoWarnings() : null,
+                        footer: !_isSpin && _photoWarnings.isNotEmpty ? _buildPhotoWarnings() : null,
                       ),
                   const SizedBox(height: 16),
                   // İki adımı bağlayan düğüm ikinci kartın üst kenarına sabitlenir; birinci kart
@@ -887,7 +973,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             _buildCardButton(Icons.style_outlined, l.homeSample, _showGarmentPicker),
                           _buildCardButton(Icons.bookmark_border, l.homeMyGarments, _showMyGarments),
                         ],
-                        footer: _videoBytes == null ? null : _buildGarmentBackRow(),
+                        footer: _isSpin ? _buildGarmentBackRow() : null,
                       ),
                       Positioned(
                         top: -25,
