@@ -1142,11 +1142,17 @@ abstract class AppLocalizations {
   /// **'Hazır 360° set'**
   String get homeSpinPreset;
 
-  /// No description provided for @homeSpinOnModel.
+  /// No description provided for @homeSpinOnModelFemale.
   ///
   /// In tr, this message translates to:
-  /// **'Modelde gör'**
-  String get homeSpinOnModel;
+  /// **'Modelde gör · Kadın'**
+  String get homeSpinOnModelFemale;
+
+  /// No description provided for @homeSpinOnModelMale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Modelde gör · Erkek'**
+  String get homeSpinOnModelMale;
 
   /// No description provided for @homeSpinAddVideo.
   ///
@@ -1160,11 +1166,17 @@ abstract class AppLocalizations {
   /// **'Video gerekmez: seçtiğin kıyafet dönen mankene giydirilir'**
   String get homeSpinMannequinHint;
 
-  /// No description provided for @homeSpinMannequinSelected.
+  /// No description provided for @homeSpinMannequinFemale.
   ///
   /// In tr, this message translates to:
-  /// **'360° manken dönüşü'**
-  String get homeSpinMannequinSelected;
+  /// **'360° kadın manken'**
+  String get homeSpinMannequinFemale;
+
+  /// No description provided for @homeSpinMannequinMale.
+  ///
+  /// In tr, this message translates to:
+  /// **'360° erkek manken'**
+  String get homeSpinMannequinMale;
 
   /// No description provided for @homeSpinHint.
   ///

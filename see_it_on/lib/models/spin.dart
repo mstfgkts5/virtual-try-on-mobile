@@ -65,15 +65,15 @@ class SpinRequest {
   }) : assert(videoBytes != null || personSet != null);
 
   /// Sunucudaki hazır manken dönüşü: video gerekmez (ön 3/4, yan, arka + aynaları = 5 ana kare).
-  const SpinRequest.mannequin({required this.garmentFront, this.garmentBack, this.category = 'upper'})
+  const SpinRequest.mannequin({required this.garmentFront, this.garmentBack, this.category = 'upper', bool female = false})
       : videoBytes = null,
         videoName = 'turn.mp4',
         frames = 5,
-        personSet = 'mannequin';
+        personSet = female ? 'mannequin_female' : 'mannequin_male';
 
   final Uint8List? videoBytes;
   final String videoName;
-  final String? personSet; // 'mannequin' | null
+  final String? personSet; // 'mannequin_male' | 'mannequin_female' | null (video)
   final Uint8List garmentFront;
   final Uint8List? garmentBack;
   final String category;

@@ -118,14 +118,19 @@ def post_mannequin(client, **data):
 
 def test_post_mannequin_set_without_video(api, tmp_path, monkeypatch):
     client, manager = api
-    for name in ("01_front34.png", "02_side.png", "03_back.png"):
-        Image.new("RGB", (60, 80), "white").save(tmp_path / name)
+    for gender, color in (("male", "white"), ("female", "pink")):
+        (tmp_path / gender).mkdir()
+        for name in ("01_front34.png", "02_side.png", "03_back.png"):
+            Image.new("RGB", (60, 80), color).save(tmp_path / gender / name)
     monkeypatch.setattr(main, "SPIN_PERSON_DIR", str(tmp_path))
-    r = post_mannequin(client)
+    r = post_mannequin(client)  # eski istemci: "mannequin" = erkek
     assert r.status_code == 200, r.text
     # ön34, yan, arka + aynalanmış yan, ön34 = 5 ana kare; frames parametresi yok sayılır
     assert r.json()["total"] == 5
     assert post_mannequin(client, frames="99").json()["total"] == 5
+    for person_set, color in (("mannequin_male", (255, 255, 255)), ("mannequin_female", (255, 192, 203))):
+        job = post_mannequin(client, person_set=person_set).json()["job_id"]
+        assert manager._jobs[job].frames[0].getpixel((10, 10)) == color
 
 
 def test_mannequin_turn_mirrors_half_turn(tmp_path):
@@ -149,7 +154,8 @@ def test_post_without_video_or_set_400(api):
 
 
 def test_bundled_mannequin_views_exist():
-    assert len(main.mannequin_turn()) == 5
+    for gender in ("male", "female"):
+        assert len(main.mannequin_turn(main.os.path.join(main.SPIN_PERSON_DIR, gender))) == 5
 
 
 def test_delete_unknown_404(api):

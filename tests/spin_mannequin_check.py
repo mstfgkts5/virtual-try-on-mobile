@@ -16,15 +16,16 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "_claude", "spin_check")
 os.makedirs(OUT, exist_ok=True)
 API = "http://127.0.0.1:8001/api/v1/spin"
-GARMENTS = [("sweater-wave", "upper"), ("shirt-stripe", "upper"), ("trousers-m", "lower")]
+GARMENTS = [("sweater-wave", "upper"), ("trousers-m", "lower")]
+GENDERS = ["female", "male"]
 
 
-def run(gname, cat):
+def run(gname, cat, gender):
     path = os.path.join(ROOT, "see_it_on", "assets", "images", "garments", f"{gname}.jpg")
     with open(path, "rb") as f:
         files = {"garment_front": ("front.jpg", f.read(), "image/jpeg")}
     t0 = time.perf_counter()
-    r = requests.post(API, files=files, data={"category": cat, "person_set": "mannequin"}, timeout=60)
+    r = requests.post(API, files=files, data={"category": cat, "person_set": f"mannequin_{gender}"}, timeout=60)
     r.raise_for_status()
     job, total = r.json()["job_id"], r.json()["total"]
     frames, first = [], None
@@ -46,8 +47,8 @@ def run(gname, cat):
         sheet = Image.new("RGB", (tw * cols, th * rows), "white")
         for i, im in enumerate(imgs):
             sheet.paste(im.resize((tw, th)), ((i % cols) * tw, (i // cols) * th))
-        sheet.save(os.path.join(OUT, f"sheet_{gname}.jpg"), quality=88)
-    res = {"garment": gname, "status": s["status"], "error": s.get("error"), "total": total,
+        sheet.save(os.path.join(OUT, f"sheet_{gender}_{gname}.jpg"), quality=88)
+    res = {"gender": gender, "garment": gname, "status": s["status"], "error": s.get("error"), "total": total,
            "frames": len(frames), "keys": sum(f["kind"] == "key" for f in frames),
            "first_frame_s": round(first or 0, 1), "total_s": round(total_s, 1),
            "views": [f["view"] for f in frames if f["kind"] == "key"]}
@@ -56,7 +57,7 @@ def run(gname, cat):
 
 
 if __name__ == "__main__":
-    results = [run(g, c) for g, c in GARMENTS]
+    results = [run(g, c, s) for s in GENDERS for g, c in GARMENTS]
     with open(os.path.join(OUT, "timings.json"), "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2, ensure_ascii=False)
     print("BITTI", flush=True)

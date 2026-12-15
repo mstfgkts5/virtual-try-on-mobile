@@ -45,6 +45,10 @@ MANNEQUINS = [
 
 VIEWS = {
     "front": "front view facing camera",
+    # 360° dönen manken için (--spin): ön 3/4, yan, arka (backend/spin_person/<cinsiyet>/)
+    "front34": "three-quarter view, whole body rotated 45 degrees to the left, looking left",
+    "profile": "strict side profile view, whole body facing left, seen from the side",
+    "rear": "back view from behind, facing away from camera, back of head",
     "side": "side profile view",
     "back": "back view from behind",
 }
@@ -59,8 +63,14 @@ NEGATIVE = ("nsfw, hands in pockets, hands on hips, crossed arms, cropped, cut o
             "distorted body, blurry, lowres, cartoon, 3d render")
 
 
-def build_prompt(m: dict, view: str) -> str:
+# Dönen mankende A-pozu yan/arka görünümü bozuyordu (kollar açık, gövde öne dönük); kollar yanda
+SPIN_POSE = "standing straight still, arms relaxed down along the body"
+
+
+def build_prompt(m: dict, view: str, spin: bool = False) -> str:
     person = WOMAN if m["gender"] == "female" else MAN
+    if spin:
+        return f"full body photo head to toe, {VIEWS[view]}, {SPIN_POSE}, {person}, {m['body']}, {OUTFIT}, {STYLE}"
     return f"full body photo head to toe, {POSE}, {VIEWS[view]}, {person}, {m['body']}, {OUTFIT}, {STYLE}"
 
 
@@ -94,6 +104,7 @@ def main():
     parser.add_argument("--seed", type=int, help="Tek bir seed ile üret (farklı açıda aynı kişi için)")
     parser.add_argument("--steps", type=int, default=30)
     parser.add_argument("--download-only", action="store_true", help="Sadece model ağırlıklarını indir")
+    parser.add_argument("--spin", action="store_true", help="360° dönen manken görünümü (kollar yanda, dosya adı spin_<görünüm>)")
     args = parser.parse_args()
 
     if args.download_only:
@@ -110,7 +121,7 @@ def main():
     for m in selected:
         folder = os.path.join(OUT_DIR, m["id"])
         os.makedirs(folder, exist_ok=True)
-        prompt = build_prompt(m, args.view)
+        prompt = build_prompt(m, args.view, args.spin)
         seeds = [args.seed] if args.seed is not None else [1000 + i for i in range(args.candidates)]
         for seed in seeds:
             image = pipe(
@@ -122,7 +133,7 @@ def main():
                 guidance_scale=4.5,
                 generator=torch.Generator("cpu").manual_seed(seed),
             ).images[0]
-            out = os.path.join(folder, f"{args.view}_{seed}.png")
+            out = os.path.join(folder, f"{'spin_' if args.spin else ''}{args.view}_{seed}.png")
             image.save(out)
             print(f"[{m['id']}] {m['size']} {m['height_cm']}cm/{m['weight_kg']}kg -> {out}")
 

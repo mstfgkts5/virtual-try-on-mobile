@@ -85,6 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
   String _videoName = 'turn.mp4';
   // Video yerine sunucudaki hazır manken dönüşü (telefon testinde her seferinde video çekmek zordu)
   bool _spinMannequin = false;
+  bool _spinFemale = false;
   bool get _isSpin => _videoBytes != null || _spinMannequin;
   Uint8List? _garmentBackBytes;
   SpinPreset? _preset;
@@ -421,12 +422,15 @@ class _HomeScreenState extends State<HomeScreen> {
     final l = context.l10n;
     showModalBottomSheet<void>(
       context: context,
+      // Üç seçenek küçük ekranda varsayılan yarım sayfa yüksekliğine sığmıyordu
+      isScrollControlled: true,
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.85),
       backgroundColor: context.tokens.paper,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(SeeItOnTokens.radiusLg)),
       ),
       builder: (ctx) => SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -435,11 +439,18 @@ class _HomeScreenState extends State<HomeScreen> {
               EditorialHeading(l.spinTitle, size: 22),
               const HairlineDivider(verticalPadding: 14),
               _buildSpinOption(ctx,
-                  key: const Key('spinOnModel'),
-                  icon: Icons.accessibility_new,
-                  title: l.homeSpinOnModel,
+                  key: const Key('spinOnModelFemale'),
+                  icon: Icons.woman,
+                  title: l.homeSpinOnModelFemale,
                   hint: l.homeSpinMannequinHint,
-                  onTap: _chooseMannequinSpin),
+                  onTap: () => _chooseMannequinSpin(female: true)),
+              const SizedBox(height: 10),
+              _buildSpinOption(ctx,
+                  key: const Key('spinOnModelMale'),
+                  icon: Icons.man,
+                  title: l.homeSpinOnModelMale,
+                  hint: l.homeSpinMannequinHint,
+                  onTap: () => _chooseMannequinSpin(female: false)),
               const SizedBox(height: 10),
               _buildSpinOption(ctx,
                   key: const Key('spinAddVideo'),
@@ -498,8 +509,9 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _chooseMannequinSpin() {
+  void _chooseMannequinSpin({required bool female}) {
     setState(() {
+      _spinFemale = female;
       _personImageBytes = null;
       _personIsUserPhoto = false;
       _mannequinId = null;
@@ -640,6 +652,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   garmentFront: _garmentImageBytes!,
                   garmentBack: _garmentBackBytes,
                   category: _category,
+                  female: _spinFemale,
                 )
               : SpinRequest(
                   videoBytes: _videoBytes!,
@@ -963,7 +976,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         imageBytes: _personImageBytes,
                         icon: _isSpin ? Icons.threesixty : Icons.add_a_photo_outlined,
                         mainText: _spinMannequin
-                            ? l.homeSpinMannequinSelected
+                            ? (_spinFemale ? l.homeSpinMannequinFemale : l.homeSpinMannequinMale)
                             : _videoBytes != null
                                 ? l.homeSpinSelected
                                 : l.homeUploadPhoto,

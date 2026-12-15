@@ -25,7 +25,8 @@ PREVIEW_STEPS = 6
 # tests/live_quality_sweep2/3.py: 576x768 kolları bozdu (uzun kollu kazak kısa kollu), 768x1024 · 4–5 adım
 # 8–12 sn ve daha kötü; tam sonuçta 12/16 adım 8 adımdan görünür farklı değil (+5/+11 sn)
 PREVIEW_CANVAS_HEIGHT = 960
-# Hazır manken dönüşü (video gerekmez): ön 3/4, yan, arka görselleri; aynalanarak tam tura tamamlanır
+# Hazır manken dönüşü (video gerekmez): spin_person/<male|female>/ içinde ön 3/4, yan, arka görselleri;
+# aynalanarak tam tura tamamlanır
 SPIN_PERSON_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "spin_person")
 SPIN_SIZE = (576, 768)  # 360° karelerinde hız öncelikli (12 kare x ~5 sn)
 engine = None  # CatVTONEngine, sunucu açılırken yüklenir
@@ -177,7 +178,7 @@ def _require_engine() -> None:
 def mannequin_turn(folder: str | None = None) -> list[Image.Image]:
     """Hazır manken dönüşü: klasördeki görseller ada göre (ön 3/4, yan, arka), ardından son kare hariç
     aynalanmış kopyaları ters sırada (yan', ön 3/4') eklenir; tools/make_spin_set.py --mirror ile aynı tur."""
-    folder = folder or SPIN_PERSON_DIR
+    folder = folder or os.path.join(SPIN_PERSON_DIR, "male")
     paths = sorted(p for p in glob.glob(os.path.join(folder, "*")) if p.lower().endswith((".png", ".jpg", ".jpeg")))
     if not paths:
         raise HTTPException(status_code=500, detail="Hazır manken dönüş görselleri bulunamadı.")
@@ -201,13 +202,16 @@ async def start_spin(
         engine.normalize_category(category)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
-    if person_set not in (None, "", "mannequin"):
-        raise HTTPException(status_code=400, detail="person_set yalnızca 'mannequin' olabilir.")
-    if person_set != "mannequin" and not 4 <= frames <= 16:
+    # "mannequin" eski istemciler için erkek manken demektir
+    genders = {"mannequin": "male", "mannequin_male": "male", "mannequin_female": "female"}
+    if person_set not in (None, "", *genders):
+        raise HTTPException(status_code=400, detail="person_set: mannequin_male ya da mannequin_female olmalı.")
+    gender = genders.get(person_set or "")
+    if gender is None and not 4 <= frames <= 16:
         raise HTTPException(status_code=400, detail="frames 4 ile 16 arasında olmalı.")
 
     data = None
-    if person_set != "mannequin":
+    if gender is None:
         if video is None:
             raise HTTPException(status_code=400, detail="Dönüş videosu ya da hazır manken seçilmeli.")
         data = await video.read()
@@ -218,7 +222,7 @@ async def start_spin(
     front = (await _read_image(garment_front, "Kıyafet ön görseli")).convert("RGB")
     back = (await _read_image(garment_back, "Kıyafet arka görseli")).convert("RGB") if garment_back else None
     if data is None:
-        people = await asyncio.to_thread(mannequin_turn)
+        people = await asyncio.to_thread(mannequin_turn, os.path.join(SPIN_PERSON_DIR, gender))
     else:
         try:
             people = await asyncio.to_thread(spin_frames.extract_frames, data, frames)
