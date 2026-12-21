@@ -115,6 +115,42 @@ def trim_garment(garment: Image.Image, margin: float = 0.04, tol: int = 18) -> I
     return garment.crop(box)
 
 
+def prepare_garment(garment: Image.Image, margin: float = 0.05, aspect: float = 3 / 4) -> Image.Image:
+    """Ürün görselini modele hazırlar (telefon testi: kıyafet karede küçük olan ya da koyu/renkli
+    fonlu hazır görsellerde sonuç bulanık ve dokusuz çıkıyordu; karenin tamamını dolduran mavi kazak iyiydi).
+    1) Kıyafet bulunur (GrabCut; başarısızsa köşe rengi farkı),
+    2) boş fon kırpılır, kıyafet 3:4 tuvalin ortasına büyükçe yerleşir,
+    3) fon beyaz değilse (koyu/gri degrade) kıyafet yumuşak kenarla beyaz fona alınır.
+    Model böylece kıyafete daha çok piksel ayırır; VITON-HD eğitim görselleri gibi beyaz fonlu olur."""
+    import cv2
+
+    g = garment.convert("RGB")
+    a = np.asarray(g)
+    h, w = a.shape[:2]
+    fg = garment_foreground(g)
+    ys, xs = np.nonzero(fg)
+    if len(xs) < 500:
+        return g
+    l, t, r, b = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    border = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
+    bg = np.median(border, axis=0)
+    white_bg = bool(bg.min() > 215)
+    if not white_bg and 0.03 < fg.mean() < 0.95:
+        soft = cv2.GaussianBlur(fg.astype(np.float32), (0, 0), max(1.0, max(h, w) / 600))[..., None]
+        a = np.clip(a * soft + 255.0 * (1 - soft), 0, 255).astype(np.uint8)
+        fill = (255, 255, 255)
+    else:
+        fill = tuple(int(c) for c in bg)
+    pad = int(margin * max(r - l, b - t))
+    box = (max(0, l - pad), max(0, t - pad), min(w, r + pad), min(h, b + pad))
+    crop = Image.fromarray(a).crop(box)
+    cw, ch = crop.size
+    W, H = max(cw, round(ch * aspect)), max(ch, round(cw / aspect))
+    out = Image.new("RGB", (W, H), fill)
+    out.paste(crop, ((W - cw) // 2, (H - ch) // 2))
+    return out
+
+
 # SCHP-LIP etiketleri: kıyafet sınıfları (renk düzeltmede yalnız bu pikseller değişir)
 CLOTH_LABELS = {
     "upper": (5, 6, 7, 10, 11),  # üst giysi, elbise, ceket, tulum, atkı

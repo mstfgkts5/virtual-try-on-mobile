@@ -1,5 +1,5 @@
 {
- "note": "backend/make_demo_results.py ile üretildi; 768x1024, 8 adım, seed 42; elenen çiftler REJECTED listesinde",
+ "note": "backend/make_demo_results.py ile üretildi; 768x1024, 8 adım, seed 42",
  "items": [
   {
    "mannequin": "w-s",
@@ -7,7 +7,7 @@
    "category": "upper",
    "result": "w-s__blazer.jpg",
    "person": "w-s__person_upper.jpg",
-   "render_time": 21.87
+   "render_time": 12.05
   },
   {
    "mannequin": "w-s",
@@ -15,7 +15,7 @@
    "category": "upper",
    "result": "w-s__shirt-stripe.jpg",
    "person": "w-s__person_upper.jpg",
-   "render_time": 16.03
+   "render_time": 11.46
   },
   {
    "mannequin": "w-s",
@@ -23,7 +23,7 @@
    "category": "upper",
    "result": "w-s__hoodie.jpg",
    "person": "w-s__person_upper.jpg",
-   "render_time": 15.86
+   "render_time": 11.41
   },
   {
    "mannequin": "w-s",
@@ -31,7 +31,7 @@
    "category": "upper",
    "result": "w-s__sweater-wave.jpg",
    "person": "w-s__person_upper.jpg",
-   "render_time": 16.08
+   "render_time": 11.5
   },
   {
    "mannequin": "w-s",
@@ -39,7 +39,7 @@
    "category": "upper",
    "result": "w-s__turtleneck.jpg",
    "person": "w-s__person_upper.jpg",
-   "render_time": 16.04
+   "render_time": 11.61
   },
   {
    "mannequin": "w-s",
@@ -47,7 +47,7 @@
    "category": "lower",
    "result": "w-s__jeans-w.jpg",
    "person": "w-s__person_lower.jpg",
-   "render_time": 17.03
+   "render_time": 11.67
   },
   {
    "mannequin": "w-m",
@@ -55,7 +55,7 @@
    "category": "upper",
    "result": "w-m__blazer.jpg",
    "person": "w-m__person_upper.jpg",
-   "render_time": 17.22
+   "render_time": 11.61
   },
   {
    "mannequin": "w-m",
@@ -63,7 +63,7 @@
    "category": "upper",
    "result": "w-m__shirt-stripe.jpg",
    "person": "w-m__person_upper.jpg",
-   "render_time": 16.84
+   "render_time": 11.57
   },
   {
    "mannequin": "w-m",
@@ -71,7 +71,7 @@
    "category": "upper",
    "result": "w-m__hoodie.jpg",
    "person": "w-m__person_upper.jpg",
-   "render_time": 16.4
+   "render_time": 11.57
   },
   {
    "mannequin": "w-m",
@@ -79,7 +79,7 @@
    "category": "upper",
    "result": "w-m__sweater-wave.jpg",
    "person": "w-m__person_upper.jpg",
-   "render_time": 16.72
+   "render_time": 11.54
   },
   {
    "mannequin": "w-m",
@@ -87,7 +87,7 @@
    "category": "upper",
    "result": "w-m__turtleneck.jpg",
    "person": "w-m__person_upper.jpg",
-   "render_time": 16.44
+   "render_time": 11.52
   },
   {
    "mannequin": "w-m",
@@ -95,7 +95,7 @@
    "category": "lower",
    "result": "w-m__jeans-w.jpg",
    "person": "w-m__person_lower.jpg",
-   "render_time": 17.43
+   "render_time": 11.59
   },
   {
    "mannequin": "w-l",
@@ -103,7 +103,7 @@
    "category": "upper",
    "result": "w-l__blazer.jpg",
    "person": "w-l__person_upper.jpg",
-   "render_time": 17.25
+   "render_time": 11.63
   },
   {
    "mannequin": "w-l",
@@ -111,7 +111,7 @@
    "category": "upper",
    "result": "w-l__shirt-stripe.jpg",
    "person": "w-l__person_upper.jpg",
-   "render_time": 16.96
+   "render_time": 11.51
   },
   {
    "mannequin": "w-l",
@@ -119,7 +119,7 @@
    "category": "upper",
    "result": "w-l__hoodie.jpg",
    "person": "w-l__person_upper.jpg",
-   "render_time": 17.73
+   "render_time": 11.56
   },
   {
    "mannequin": "w-l",
@@ -127,7 +127,7 @@
    "category": "upper",
    "result": "w-l__sweater-wave.jpg",
    "person": "w-l__person_upper.jpg",
-   "render_time": 16.36
+   "render_time": 11.57
   },
   {
    "mannequin": "w-l",
@@ -135,7 +135,7 @@
    "category": "upper",
    "result": "w-l__turtleneck.jpg",
    "person": "w-l__person_upper.jpg",
-   "render_time": 16.67
+   "render_time": 11.49
   },
   {
    "mannequin": "w-l",
@@ -143,7 +143,7 @@
    "category": "lower",
    "result": "w-l__jeans-w.jpg",
    "person": "w-l__person_lower.jpg",
-   "render_time": 17.52
+   "render_time": 11.59
   },
   {
    "mannequin": "w-xl",
@@ -151,7 +151,7 @@
    "category": "upper",
    "result": "w-xl__blazer.jpg",
    "person": "w-xl__person_upper.jpg",
-   "render_time": 16.98
+   "render_time": 11.62
   },
   {
    "mannequin": "w-xl",
@@ -159,7 +159,7 @@
    "category": "upper",
    "result": "w-xl__shirt-stripe.jpg",
    "person": "w-xl__person_upper.jpg",
-   "render_time": 16.52
+   "render_time": 11.5
   },
   {
    "mannequin": "w-xl",
@@ -167,7 +167,7 @@
    "category": "upper",
    "result": "w-xl__hoodie.jpg",
    "person": "w-xl__person_upper.jpg",
-   "render_time": 16.49
+   "render_time": 11.56
   },
   {
    "mannequin": "w-xl",
@@ -175,7 +175,7 @@
    "category": "upper",
    "result": "w-xl__sweater-wave.jpg",
    "person": "w-xl__person_upper.jpg",
-   "render_time": 16.26
+   "render_time": 11.53
   },
   {
    "mannequin": "w-xl",
@@ -183,7 +183,7 @@
    "category": "upper",
    "result": "w-xl__turtleneck.jpg",
    "person": "w-xl__person_upper.jpg",
-   "render_time": 16.71
+   "render_time": 11.51
   },
   {
    "mannequin": "w-xl",
@@ -191,7 +191,7 @@
    "category": "lower",
    "result": "w-xl__jeans-w.jpg",
    "person": "w-xl__person_lower.jpg",
-   "render_time": 17.66
+   "render_time": 11.67
   },
   {
    "mannequin": "m-s",
@@ -199,7 +199,7 @@
    "category": "upper",
    "result": "m-s__blazer.jpg",
    "person": "m-s__person_upper.jpg",
-   "render_time": 17.86
+   "render_time": 11.64
   },
   {
    "mannequin": "m-s",
@@ -207,7 +207,7 @@
    "category": "upper",
    "result": "m-s__shirt-stripe.jpg",
    "person": "m-s__person_upper.jpg",
-   "render_time": 17.4
+   "render_time": 11.56
   },
   {
    "mannequin": "m-s",
@@ -215,7 +215,7 @@
    "category": "upper",
    "result": "m-s__hoodie.jpg",
    "person": "m-s__person_upper.jpg",
-   "render_time": 17.47
+   "render_time": 11.6
   },
   {
    "mannequin": "m-s",
@@ -223,7 +223,7 @@
    "category": "upper",
    "result": "m-s__sweater-wave.jpg",
    "person": "m-s__person_upper.jpg",
-   "render_time": 17.48
+   "render_time": 11.5
   },
   {
    "mannequin": "m-s",
@@ -231,7 +231,7 @@
    "category": "upper",
    "result": "m-s__turtleneck.jpg",
    "person": "m-s__person_upper.jpg",
-   "render_time": 17.44
+   "render_time": 11.56
   },
   {
    "mannequin": "m-s",
@@ -239,7 +239,7 @@
    "category": "lower",
    "result": "m-s__chino-m.jpg",
    "person": "m-s__person_lower.jpg",
-   "render_time": 18.32
+   "render_time": 11.73
   },
   {
    "mannequin": "m-s",
@@ -247,7 +247,7 @@
    "category": "lower",
    "result": "m-s__trousers-m.jpg",
    "person": "m-s__person_lower.jpg",
-   "render_time": 18.06
+   "render_time": 11.86
   },
   {
    "mannequin": "m-m",
@@ -255,7 +255,7 @@
    "category": "upper",
    "result": "m-m__blazer.jpg",
    "person": "m-m__person_upper.jpg",
-   "render_time": 17.36
+   "render_time": 11.63
   },
   {
    "mannequin": "m-m",
@@ -263,7 +263,7 @@
    "category": "upper",
    "result": "m-m__shirt-stripe.jpg",
    "person": "m-m__person_upper.jpg",
-   "render_time": 17.02
+   "render_time": 11.59
   },
   {
    "mannequin": "m-m",
@@ -271,7 +271,7 @@
    "category": "upper",
    "result": "m-m__hoodie.jpg",
    "person": "m-m__person_upper.jpg",
-   "render_time": 16.71
+   "render_time": 11.52
   },
   {
    "mannequin": "m-m",
@@ -279,7 +279,7 @@
    "category": "upper",
    "result": "m-m__sweater-wave.jpg",
    "person": "m-m__person_upper.jpg",
-   "render_time": 16.9
+   "render_time": 11.6
   },
   {
    "mannequin": "m-m",
@@ -287,7 +287,7 @@
    "category": "upper",
    "result": "m-m__turtleneck.jpg",
    "person": "m-m__person_upper.jpg",
-   "render_time": 16.64
+   "render_time": 11.49
   },
   {
    "mannequin": "m-m",
@@ -295,7 +295,7 @@
    "category": "lower",
    "result": "m-m__chino-m.jpg",
    "person": "m-m__person_lower.jpg",
-   "render_time": 19.42
+   "render_time": 11.71
   },
   {
    "mannequin": "m-m",
@@ -303,7 +303,7 @@
    "category": "lower",
    "result": "m-m__trousers-m.jpg",
    "person": "m-m__person_lower.jpg",
-   "render_time": 19.08
+   "render_time": 11.77
   },
   {
    "mannequin": "m-l",
@@ -311,7 +311,7 @@
    "category": "upper",
    "result": "m-l__blazer.jpg",
    "person": "m-l__person_upper.jpg",
-   "render_time": 17.29
+   "render_time": 11.57
   },
   {
    "mannequin": "m-l",
@@ -319,7 +319,7 @@
    "category": "upper",
    "result": "m-l__shirt-stripe.jpg",
    "person": "m-l__person_upper.jpg",
-   "render_time": 16.97
+   "render_time": 11.57
   },
   {
    "mannequin": "m-l",
@@ -327,7 +327,7 @@
    "category": "upper",
    "result": "m-l__sweater-wave.jpg",
    "person": "m-l__person_upper.jpg",
-   "render_time": 16.64
+   "render_time": 11.57
   },
   {
    "mannequin": "m-l",
@@ -335,7 +335,7 @@
    "category": "upper",
    "result": "m-l__turtleneck.jpg",
    "person": "m-l__person_upper.jpg",
-   "render_time": 16.53
+   "render_time": 11.55
   },
   {
    "mannequin": "m-l",
@@ -343,7 +343,7 @@
    "category": "lower",
    "result": "m-l__chino-m.jpg",
    "person": "m-l__person_lower.jpg",
-   "render_time": 18.0
+   "render_time": 11.7
   },
   {
    "mannequin": "m-l",
@@ -351,7 +351,7 @@
    "category": "lower",
    "result": "m-l__trousers-m.jpg",
    "person": "m-l__person_lower.jpg",
-   "render_time": 18.09
+   "render_time": 11.85
   },
   {
    "mannequin": "m-xl",
@@ -359,7 +359,7 @@
    "category": "upper",
    "result": "m-xl__blazer.jpg",
    "person": "m-xl__person_upper.jpg",
-   "render_time": 17.02
+   "render_time": 11.65
   },
   {
    "mannequin": "m-xl",
@@ -367,7 +367,7 @@
    "category": "upper",
    "result": "m-xl__shirt-stripe.jpg",
    "person": "m-xl__person_upper.jpg",
-   "render_time": 16.59
+   "render_time": 11.55
   },
   {
    "mannequin": "m-xl",
@@ -375,7 +375,7 @@
    "category": "upper",
    "result": "m-xl__turtleneck.jpg",
    "person": "m-xl__person_upper.jpg",
-   "render_time": 16.43
+   "render_time": 11.47
   },
   {
    "mannequin": "m-xl",
@@ -383,7 +383,7 @@
    "category": "lower",
    "result": "m-xl__chino-m.jpg",
    "person": "m-xl__person_lower.jpg",
-   "render_time": 17.64
+   "render_time": 11.69
   },
   {
    "mannequin": "m-xl",
@@ -391,7 +391,7 @@
    "category": "lower",
    "result": "m-xl__trousers-m.jpg",
    "person": "m-xl__person_lower.jpg",
-   "render_time": 17.71
+   "render_time": 11.77
   }
  ]
 }

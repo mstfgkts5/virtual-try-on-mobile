@@ -35,6 +35,17 @@ GARMENTS = [
      "desc": "men's navy blue tailored wool dress trousers"},
     {"id": "shorts-w", "category": "lower", "name": "Açık mavi kot şort",
      "desc": "women's light blue denim shorts"},
+    # Telefon testi: düşük çözünürlüklü/pikselli eski üst giyim görselleri bulanık ve renkleri yanlış
+    # sonuç veriyordu (karenin tamamını dolduran keskin mavi kazak iyiydi). Yerine 3:4, keskin, beyaz fonlu
+    # "görünmez manken" ürün fotoğrafları (VITON-HD kıyafet görsellerine benzer) üretilir.
+    {"id": "hoodie", "category": "upper", "name": "Antrasit kapüşonlu sweatshirt", "ghost": True,
+     "desc": "a plain dark charcoal grey cotton hoodie with kangaroo pocket"},
+    {"id": "turtleneck", "category": "upper", "name": "Krem balıkçı yaka triko kazak", "ghost": True,
+     "desc": "a cream white chunky cable knit turtleneck sweater"},
+    {"id": "shirt-stripe", "category": "upper", "name": "Açık mavi kareli kısa kollu gömlek", "ghost": True,
+     "desc": "a light blue and white gingham short sleeve button-up shirt with collar"},
+    {"id": "blazer", "category": "upper", "name": "Gri-kahve ekose yün ceket", "ghost": True,
+     "desc": "a grey and brown plaid wool tailored blazer, open front"},
 ]
 
 # "flat lay, top-down" başa yazılmazsa model kıyafeti bir kişinin üzerinde çiziyor;
@@ -42,6 +53,11 @@ GARMENTS = [
 PROMPT = ("flat lay top-down photo, {desc} laid flat on a plain white surface, no person, "
           "whole garment fully visible and centered, e-commerce product photo, soft even light, "
           "sharp fabric texture, photorealistic")
+GHOST_PROMPT = ("e-commerce product photo of {desc}, invisible ghost mannequin, front view, "
+                "pure white seamless background, whole garment fully visible and centered filling the frame, "
+                "soft even studio light, sharp detailed fabric texture, high resolution, photorealistic")
+GHOST_NEGATIVE = ("person, face, head, neck, skin, hands, legs, hanger, multiple items, folded, cropped, logo, "
+                  "text, watermark, shadow, grey background, busy background, blurry, lowres, pixelated, cartoon")
 NEGATIVE = ("person, woman, man, model, worn, body, legs, feet, shoes, hands, mannequin, hanger, "
             "multiple items, folded, cropped, logo, text, watermark, busy background, blurry, lowres, cartoon")
 
@@ -51,7 +67,9 @@ def save_sheet(gid: str, paths: list[str]):
     sheet = Image.new("RGB", (thumb * len(paths), thumb + 30), "white")
     draw = ImageDraw.Draw(sheet)
     for i, path in enumerate(paths):
-        sheet.paste(Image.open(path).convert("RGB").resize((thumb, thumb)), (i * thumb, 0))
+        im = Image.open(path).convert("RGB")
+        im.thumbnail((thumb, thumb))
+        sheet.paste(im, (i * thumb, 0))
         draw.text((i * thumb + 8, thumb + 8), f"#{i + 1}  {os.path.basename(path)}", fill="black")
     os.makedirs(os.path.join(OUT_DIR, "_sheets"), exist_ok=True)
     sheet.save(os.path.join(OUT_DIR, "_sheets", f"{gid}.png"))
@@ -63,6 +81,8 @@ def main():
     parser.add_argument("--candidates", type=int, default=3)
     parser.add_argument("--steps", type=int, default=30)
     parser.add_argument("--seed-start", type=int, default=2000)
+    parser.add_argument("--width", type=int, default=SIZE)
+    parser.add_argument("--height", type=int, default=SIZE)
     args = parser.parse_args()
 
     selected = [g for g in GARMENTS if not args.only or g["id"] in args.only]
@@ -72,11 +92,12 @@ def main():
         os.makedirs(folder, exist_ok=True)
         paths = []
         for seed in range(args.seed_start, args.seed_start + args.candidates):
+            ghost = g.get("ghost", False)
             image = pipe(
-                prompt=PROMPT.format(desc=g["desc"]),
-                negative_prompt=NEGATIVE,
-                width=SIZE,
-                height=SIZE,
+                prompt=(GHOST_PROMPT if ghost else PROMPT).format(desc=g["desc"]),
+                negative_prompt=GHOST_NEGATIVE if ghost else NEGATIVE,
+                width=args.width,
+                height=args.height,
                 num_inference_steps=args.steps,
                 guidance_scale=5.0,
                 generator=torch.Generator("cpu").manual_seed(seed),

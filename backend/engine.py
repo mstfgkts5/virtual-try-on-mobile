@@ -24,7 +24,7 @@ from model.pipeline import CatVTONPipeline  # noqa: E402  # type: ignore
 from utils import resize_and_crop, resize_and_padding  # noqa: E402  # type: ignore
 
 from person_crop import (  # noqa: E402
-    CLOTH_LABELS, canvas_of, fit_box, limit_mask_to_person, match_colors, person_bbox, trim_garment
+    CLOTH_LABELS, canvas_of, fit_box, limit_mask_to_person, match_colors, person_bbox, prepare_garment, trim_garment
 )  # noqa: E402
 from photo_check import assess_photo  # noqa: E402
 from spin_frames import BACK_FACE_RATIO, face_ratio  # noqa: E402
@@ -119,6 +119,7 @@ class CatVTONEngine:
         trim: bool = False,
         color_fix: bool | None = None,
         canvas_height: int | None = None,
+        prepare: bool = False,
     ) -> TryOnOutput:
         """`size` (genişlik, yükseklik) verilirse o çözünürlükte çalışır (canlı önizleme: 384x512).
 
@@ -132,7 +133,12 @@ class CatVTONEngine:
         person = ImageOps.exif_transpose(person).convert("RGB")
         garment = ImageOps.exif_transpose(garment).convert("RGB")
         garment_raw = garment
-        if trim:
+        if prepare:
+            # Kıyafet karede büyük ve beyaz fonda olsun (bkz. person_crop.prepare_garment).
+            # Kapalı: tests/garment_quality_sweep.py 4 kişi x 5 kıyafette belirgin iyileşme göstermedi,
+            # koyu fonlu cekette GrabCut kenarı pürüzlü kaldı. Asıl fark kaynak görsel kalitesindeydi.
+            garment = prepare_garment(garment)
+        elif trim:
             garment = trim_garment(garment)
         garment = resize_and_padding(garment, (width, height))
         use_crop = crop_person
