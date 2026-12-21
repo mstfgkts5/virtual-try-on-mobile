@@ -1,0 +1,381 @@
+00:00 +0: loading C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart
+00:00 +0: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: hatalı e-posta/şifre
+00:00 +1: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: kayıtlı e-posta
+00:00 +2: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: zayıf şifre
+00:00 +3: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: geçersiz e-posta
+00:00 +4: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: bağlantı hataları
+00:00 +5: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: bilinmeyen hata genel mesaja düşer
+00:00 +6: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: e-posta biçimi
+00:00 +7: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: çok fazla deneme
+00:00 +8: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_errors_test.dart: zaman aşımı bağlantı hatası sayılır
+00:00 +9: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: başlangıçta oturum var → HOME
+00:00 +10: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: başlangıçta oturum var → HOME
+00:00 +11: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: başlangıçta oturum var → HOME
+00:00 +12: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: başlangıçta oturum var → HOME
+00:00 +13: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: başlangıçta oturum var → HOME
+00:00 +14: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: başlangıçta oturum var → HOME
+00:00 +15: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/auth_gate_test.dart: başlangıçta oturum var → HOME
+00:00 +16: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:00 +17: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:00 +18: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:00 +19: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:00 +20: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:00 +21: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:00 +22: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:00 +23: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:00 +23: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_controller_test.dart: depolama hatasında rıza yok, çökme yok
+[ConsentController] Onay durumu okunamadı: Bad state: x
+[ConsentController] Onay kaydedilemedi: Bad state: x
+00:00 +24: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:00 +25: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:00 +26: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:01 +27: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:01 +28: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:01 +29: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: arka plandan dönünce tekrar çek kamerayı yeniden açar
+00:01 +30: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:01 +31: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:01 +32: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:01 +33: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+00:01 +34: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: kutu işaretlenmeden onay düğmesi kapalı, işaretlenince rıza verilir
+[ConsentController] Onay kaydedilemedi: Unsupported operation: in-memory
+00:01 +35: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:01 +35: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: eski başlatmanın geç gelen hatası yok sayılır
+[CameraCapture] Kamera açılamadı: Instance of 'NoCameraException'
+00:01 +36: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:01 +37: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:01 +38: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_screens_test.dart: kapakta künye görünür
+00:01 +39: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_widgets_test.dart: bileşenler dark temada 360 px taşmasız
+00:01 +39: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/camera_capture_screen_test.dart: kamera yok mesajı
+[CameraCapture] Kamera açılamadı: Instance of 'NoCameraException'
+00:01 +40: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_widgets_test.dart: bileşenler dark temada 360 px taşmasız
+00:01 +41: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_widgets_test.dart: bileşenler dark temada 360 px taşmasız
+00:01 +41: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: salt okunur modda rıza geri çekilir
+[ConsentController] Onay silinemedi: Unsupported operation: in-memory
+00:01 +42: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/design_widgets_test.dart: bileşenler dark temada 360 px taşmasız
+00:01 +43: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +43: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/consent_screen_test.dart: ConsentGate: rıza yoksa metin, verilince içerik
+[ConsentController] Onay kaydedilemedi: Unsupported operation: in-memory
+00:01 +44: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +45: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +46: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +47: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +48: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +49: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +50: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +51: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +52: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +53: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +54: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +55: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +56: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +57: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +57: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/locale_controller_test.dart: depolama hatasında çökmez, cihaz diline düşer
+[LocaleController] Dil tercihi okunamadı: Bad state: prefs bozuk
+[LocaleController] Dil tercihi kaydedilemedi: Bad state: prefs bozuk
+00:01 +58: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +59: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +60: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:01 +61: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:02 +62: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+00:02 +63: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata olunca ekran kapanmaz, nedeni ve Tekrar dene görünür
+[LoadingScreen] Hata: TimeoutException: tryon
+00:02 +64: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:02 +65: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:02 +66: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:02 +66: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: Tekrar dene isteği yeniden gönderir
+[LoadingScreen] Hata: TimeoutException: tryon
+00:02 +67: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:02 +68: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:02 +69: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:02 +70: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:02 +71: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+00:02 +72: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: EN kategori seçici
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:02 +73: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +73: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: TR başlık
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:02 +74: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +74: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hazır manken + kıyafette sunucu yoksa demo sonucu açılır
+[LoadingScreen] Hata: TimeoutException: tryon
+00:02 +75: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +76: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +77: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +78: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +79: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +80: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +80: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: dizinde olmayan çift için demo düğmesi yok
+[LoadingScreen] Hata: TimeoutException: tryon
+00:02 +81: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +81: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: 375 genişlikte EN taşma yok
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:02 +82: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +83: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +83: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: ana ekran en/dark 360 taşmasız
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:02 +84: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+00:02 +84: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata ekranı tr/dark 360 taşmasız
+[LoadingScreen] Hata: TimeoutException: tryon
+00:02 +85: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçilince dönüş etiketi ve arka görsel alanı görünür
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:02 +86: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:02 +86: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata ekranı tr/light 360 taşmasız
+[LoadingScreen] Hata: TimeoutException: tryon
+00:02 +87: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:02 +87: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: ana ekran tr/light 360 taşmasız
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:02 +88: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:02 +89: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:02 +89: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata ekranı en/dark 360 taşmasız
+[LoadingScreen] Hata: TimeoutException: tryon
+00:02 +90: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +90: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_screen_test.dart: koyu temada ana ekran zemini paper belirteci
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:03 +91: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +92: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +92: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/error_retry_test.dart: hata ekranı en/light 360 taşmasız
+[LoadingScreen] Hata: TimeoutException: tryon
+00:03 +93: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +94: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +95: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +96: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +97: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +97: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/theme_mode_controller_test.dart: depolama hatasında sistem, çökme yok
+[ThemeModeController] Tema tercihi okunamadı: Bad state: x
+[ThemeModeController] Tema tercihi kaydedilemedi: Bad state: x
+00:03 +98: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +99: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +99: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: 60 MB üstü video seçilmez ve uyarı gösterilir
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:03 +100: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: Kıyafetlerim alt sayfası yalnızca seçili kategori listelenir; dokununca fotoğraf döner
+00:03 +101: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:03 +102: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:03 +103: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:03 +104: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:03 +105: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:03 +106: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:03 +107: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:03 +108: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:03 +109: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: gardıroba kategoriyle kaydeder
+00:03 +110: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:03 +111: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:03 +112: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:03 +113: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:03 +114: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:03 +114: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: Canlı dene örnek kıyafetlerle canlı ekranı açar
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:03 +115: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:03 +116: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:03 +117: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:03 +118: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/server_address_test.dart: Ayarlar: adres kaydedilir ve bağlantı denenir
+00:03 +119: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:03 +120: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: dil değişince başlık anında değişir
+00:03 +121: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kareler geldikçe gösterilir
+00:03 +122: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_viewer_test.dart: sürükleme kareyi değiştirir
+00:03 +123: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_viewer_test.dart: sürükleme kareyi değiştirir
+00:03 +123: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/result_screen_test.dart: oturum yoksa giriş uyarısı
+[ResultScreen] Gardıroba kaydetme hatası: Instance of 'NotSignedInException'
+00:03 +124: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_viewer_test.dart: sürükleme kareyi değiştirir
+00:03 +125: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_viewer_test.dart: sürükleme kareyi değiştirir
+00:03 +126: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video ve fotoğraf birbirini temizler
+00:03 +127: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video ve fotoğraf birbirini temizler
+00:03 +128: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video ve fotoğraf birbirini temizler
+00:03 +129: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video ve fotoğraf birbirini temizler
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:03 +130: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/live_tryon_screen_test.dart: üst/alt seçimi şeridi süzer ve çalışan döngüyü durdurur
+00:03 +131: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/live_tryon_screen_test.dart: üst/alt seçimi şeridi süzer ve çalışan döngüyü durdurur
+00:03 +132: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/live_tryon_screen_test.dart: üst/alt seçimi şeridi süzer ve çalışan döngüyü durdurur
+00:03 +133: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/live_tryon_screen_test.dart: üst/alt seçimi şeridi süzer ve çalışan döngüyü durdurur
+00:03 +134: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/live_tryon_screen_test.dart: üst/alt seçimi şeridi süzer ve çalışan döngüyü durdurur
+00:03 +135: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/live_tryon_screen_test.dart: üst/alt seçimi şeridi süzer ve çalışan döngüyü durdurur
+00:03 +136: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +137: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +138: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +139: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +140: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +141: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +142: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +143: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +144: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +145: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +146: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +147: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:03 +148: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +149: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +150: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +150: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video varken Üzerimde Gör SpinScreen açar
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:04 +151: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +151: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: çıkış hata verse de kök ekrana döner
+[SettingsScreen] Çıkış sırasında sunucu hatası: Exception: offline
+00:04 +152: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +152: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/live_tryon_screen_test.dart: Kaydet son kareyi tam kaliteyle LoadingScreen e gönderir
+[ApiService] İstek Gönderiliyor -> Kategori: upper, BaseUrl: http://10.0.2.2:8000
+[ApiService] Yanıt durumu: 400
+[ApiService] Kritik Bağlantı veya API Hatası: Exception: HTTP 400
+[LoadingScreen] Hata: Exception: HTTP 400
+00:04 +153: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +154: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +155: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +156: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +157: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +158: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +159: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +160: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +161: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +162: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +163: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +164: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: oturum yoksa giriş daveti gösterilir
+00:04 +165: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:04 +166: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:04 +166: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğrafla Üzerimde Gör LoadingScreen açar
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+[ApiService] İstek Gönderiliyor -> Kategori: upper, BaseUrl: http://10.0.2.2:8000
+[ApiService] Yanıt durumu: 400
+[ApiService] Kritik Bağlantı veya API Hatası: Exception: HTTP 400
+[LoadingScreen] Hata: Exception: HTTP 400
+00:04 +167: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:04 +168: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:04 +169: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:04 +170: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:04 +171: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:04 +172: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Açılış ekranı marka adını gösterir
+00:04 +173: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: hazır set kartı manken seçicide görünür ve SpinScreen açar
+00:04 +173: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/settings_screen_test.dart: hesap silme hata verirse ekranda kalır ve uyarı gösterir
+[SettingsScreen] Hesap silinemedi: Exception: offline
+00:04 +174: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: hazır set kartı manken seçicide görünür ve SpinScreen açar
+00:04 +175: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: hazır set kartı manken seçicide görünür ve SpinScreen açar
+00:04 +176: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: hazır set kartı manken seçicide görünür ve SpinScreen açar
+00:04 +177: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: hazır set kartı manken seçicide görünür ve SpinScreen açar
+00:04 +178: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: hazır set kartı manken seçicide görünür ve SpinScreen açar
+00:04 +179: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: hazır set kartı manken seçicide görünür ve SpinScreen açar
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:04 +180: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: kayıtlar listelenir ve kategoriye göre süzülür
+00:04 +181: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: ana ekranda Kıyafetlerim Kıyafetlerim düğmesi alt sayfayı açar, seçilen kıyafet 2. adıma gelir
+00:04 +182: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/spin_screen_test.dart: kalan süre istenen ana kare sayısından hesaplanır
+00:04 +183: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Giriş ekranı TR
+00:04 +184: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/widget_test.dart: Giriş ekranı TR
+00:04 +185: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: manifest yoksa hazır set kartı gizli
+00:04 +186: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: manifest yoksa hazır set kartı gizli
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:04 +187: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: detaydan silme onayla kaldırır
+00:04 +188: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: detaydan silme onayla kaldırır
+00:04 +189: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: detaydan silme onayla kaldırır
+00:04 +189: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran tr/light 360 taşmasız
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:04 +190: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/wardrobe_screen_test.dart: detaydan silme onayla kaldırır
+00:04 +191: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı rafın sonunda Kıyafet ekle kartı var; kayıtlı kıyafetler rafta görünür
+00:05 +192: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı rafın sonunda Kıyafet ekle kartı var; kayıtlı kıyafetler rafta görünür
+00:05 +192: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: video seçili ana ekran en/dark 360 taşmasız
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:05 +193: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı rafın sonunda Kıyafet ekle kartı var; kayıtlı kıyafetler rafta görünür
+00:05 +194: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı rafın sonunda Kıyafet ekle kartı var; kayıtlı kıyafetler rafta görünür
+00:05 +195: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı rafın sonunda Kıyafet ekle kartı var; kayıtlı kıyafetler rafta görünür
+
+Warning: A call to tap() with finder "Found 1 widget with key [<'rackAddCard'>]: [
+  Column-[<'rackAddCard'>](direction: vertical, mainAxisAlignment: center, crossAxisAlignment: center, dependencies: [_ScrollableScope], renderObject: RenderFlex#7f459),
+]" derived an Offset (Offset(200.0, 1353.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderFlex#7f459
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#06acc@Offset(50.0, 70.0), RenderConstrainedBox#a9544@Offset(50.0, 70.0), RenderPointerListener#70d1e@Offset(50.0, 70.0), RenderSemanticsGestureHandler#cb481@Offset(50.0, 70.0), RenderFlex#9b5a6@Offset(50.0, 90.0), RenderOpacity#8517f@Offset(50.0, 90.0), RenderPositionedBox#6ed9a@Offset(63.0, 90.0), RenderRepaintBoundary#0a392@Offset(63.0, 90.0), RenderIndexedSemantics#0ac6f@Offset(63.0, 90.0), RenderSliverFillViewport@(mainAxis: 180.0, crossAxis: 90.0), _RenderSliverFractionalPadding@(mainAxis: 180.0, crossAxis: 90.0), RenderViewport#9f1ca@Offset(180.0, 90.0), RenderIgnorePointer#51420@Offset(180.0, 90.0), RenderSemanticsAnnotations#a2056@Offset(180.0, 90.0), RenderPointerListener#60032@Offset(180.0, 90.0), RenderSemanticsGestureHandler#d13b2@Offset(180.0, 90.0), RenderPointerListener#df84f@Offset(180.0, 90.0), _RenderScrollSemantics#363fa@Offset(180.0, 90.0), RenderClipRect#933d0@Offset(180.0, 90.0), RenderStack#06ac8@Offset(180.0, 90.0), RenderConstrainedBox#ee30e@Offset(180.0, 90.0), RenderFlex#15d49@Offset(180.0, 126.0), RenderFlex#2af35@Offset(180.0, 1297.0), RenderPadding#b65fd@Offset(200.0, 1297.0), _RenderSingleChildViewport#4aa36@Offset(200.0, 1297.0), RenderIgnorePointer#b031a@Offset(200.0, 1297.0), RenderSemanticsAnnotations#e6f09@Offset(200.0, 1297.0), RenderPointerListener#2b399@Offset(200.0, 1297.0), RenderSemanticsGestureHandler#10906@Offset(200.0, 1297.0), RenderPointerListener#53a2b@Offset(200.0, 1297.0), _RenderScrollSemantics#fb8f5@Offset(200.0, 1297.0), RenderClipRect#9f9b9@Offset(200.0, 1297.0), RenderPadding#67021@Offset(200.0, 1297.0), RenderCustomMultiChildLayoutBox#03bff@Offset(200.0, 1353.0), _RenderInkFeatures#4067a@Offset(200.0, 1353.0), RenderPhysicalModel#eaed2@Offset(200.0, 1353.0), RenderSemanticsAnnotations#173d0@Offset(200.0, 1353.0), RenderRepaintBoundary#3b965@Offset(200.0, 1353.0), RenderIgnorePointer#653d3@Offset(200.0, 1353.0), RenderAnimatedOpacity#bfc3c@Offset(200.0, 1353.0), RenderAnimatedOpacity#1e7bf@Offset(200.0, 1353.0), _RenderColoredBox#1dc1a@Offset(200.0, 1353.0), RenderAnimatedOpacity#ff7fb@Offset(200.0, 1353.0), RenderIgnorePointer#bcf65@Offset(200.0, 1353.0), RenderAnimatedOpacity#e4c6f@Offset(200.0, 1353.0), RenderRepaintBoundary#49ece@Offset(200.0, 1353.0), RenderSemanticsAnnotations#32245@Offset(200.0, 1353.0), RenderOffstage#cbcd4@Offset(200.0, 1353.0), RenderSemanticsAnnotations#c4987@Offset(200.0, 1353.0), _RenderTheater#780ac@Offset(200.0, 1353.0), RenderAbsorbPointer#ac6a5@Offset(200.0, 1353.0), RenderPointerListener#2253a@Offset(200.0, 1353.0), RenderSemanticsAnnotations#f1bcf@Offset(200.0, 1353.0), RenderCustomPaint#d316f@Offset(200.0, 1353.0), RenderSemanticsAnnotations#ce5bb@Offset(200.0, 1353.0), RenderSemanticsAnnotations#d04ab@Offset(200.0, 1353.0), RenderSemanticsAnnotations#7a1f6@Offset(200.0, 1353.0), RenderTapRegionSurface#163ce@Offset(200.0, 1353.0), RenderSemanticsAnnotations#fb5fd@Offset(200.0, 1353.0), RenderSemanticsAnnotations#2fb56@Offset(200.0, 1353.0), HitTestEntry<HitTestTarget>#12bae(_ReusableRenderView#9653d), HitTestEntry<HitTestTarget>#31484(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.goToRackCard (file:///C:/Users/mstfg/OneDrive/Desktop/Virtual%20Try-On%20Mobile%20Application/see_it_on/test/my_garments_test.dart:212:20)
+<asynchronous suspension>
+#4      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/mstfg/OneDrive/Desktop/Virtual%20Try-On%20Mobile%20Application/see_it_on/test/my_garments_test.dart:222:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:05 +196: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:05 +197: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:05 +198: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+00:05 +199: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorunlu fotoğrafta uyarı kutusu görünür, manken seçince kalkar
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:05 +200: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı Kıyafet ekle: galeri, kategori, kayıt; yeni kıyafet rafta ve 2. adımda
+00:05 +201: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı Kıyafet ekle: galeri, kategori, kayıt; yeni kıyafet rafta ve 2. adımda
+00:05 +201: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü sorun yoksa uyarı kutusu yok
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:05 +202: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı Kıyafet ekle: galeri, kategori, kayıt; yeni kıyafet rafta ve 2. adımda
+00:05 +203: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı Kıyafet ekle: galeri, kategori, kayıt; yeni kıyafet rafta ve 2. adımda
+00:05 +203: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü kategori değişince fotoğraf yeni bölge için tekrar kontrol edilir
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:05 +204: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı Kıyafet ekle: galeri, kategori, kayıt; yeni kıyafet rafta ve 2. adımda
+
+Warning: A call to tap() with finder "Found 1 widget with key [<'rackAddCard'>]: [
+  Column-[<'rackAddCard'>](direction: vertical, mainAxisAlignment: center, crossAxisAlignment: center, dependencies: [_ScrollableScope], renderObject: RenderFlex#d7e0c),
+]" derived an Offset (Offset(200.0, 1353.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderFlex#d7e0c
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#e32da@Offset(50.0, 70.0), RenderConstrainedBox#62038@Offset(50.0, 70.0), RenderPointerListener#e62e8@Offset(50.0, 70.0), RenderSemanticsGestureHandler#f6ec0@Offset(50.0, 70.0), RenderFlex#2d67e@Offset(50.0, 90.0), RenderOpacity#c7f8b@Offset(50.0, 90.0), RenderPositionedBox#96c57@Offset(63.0, 90.0), RenderRepaintBoundary#82f44@Offset(63.0, 90.0), RenderIndexedSemantics#3b1e5@Offset(63.0, 90.0), RenderSliverFillViewport@(mainAxis: 180.0, crossAxis: 90.0), _RenderSliverFractionalPadding@(mainAxis: 180.0, crossAxis: 90.0), RenderViewport#2350c@Offset(180.0, 90.0), RenderIgnorePointer#00cfa@Offset(180.0, 90.0), RenderSemanticsAnnotations#a8335@Offset(180.0, 90.0), RenderPointerListener#7c358@Offset(180.0, 90.0), RenderSemanticsGestureHandler#c52fc@Offset(180.0, 90.0), RenderPointerListener#dc72b@Offset(180.0, 90.0), _RenderScrollSemantics#227bf@Offset(180.0, 90.0), RenderClipRect#94f9f@Offset(180.0, 90.0), RenderStack#ab3d5@Offset(180.0, 90.0), RenderConstrainedBox#aa94b@Offset(180.0, 90.0), RenderFlex#9803b@Offset(180.0, 126.0), RenderFlex#44e2f@Offset(180.0, 1297.0), RenderPadding#16322@Offset(200.0, 1297.0), _RenderSingleChildViewport#4cb47@Offset(200.0, 1297.0), RenderIgnorePointer#cf9f7@Offset(200.0, 1297.0), RenderSemanticsAnnotations#4c8e3@Offset(200.0, 1297.0), RenderPointerListener#c1f40@Offset(200.0, 1297.0), RenderSemanticsGestureHandler#a6039@Offset(200.0, 1297.0), RenderPointerListener#63432@Offset(200.0, 1297.0), _RenderScrollSemantics#11918@Offset(200.0, 1297.0), RenderClipRect#31ffd@Offset(200.0, 1297.0), RenderPadding#68dd3@Offset(200.0, 1297.0), RenderCustomMultiChildLayoutBox#1428e@Offset(200.0, 1353.0), _RenderInkFeatures#66c11@Offset(200.0, 1353.0), RenderPhysicalModel#7eb8f@Offset(200.0, 1353.0), RenderSemanticsAnnotations#a50c8@Offset(200.0, 1353.0), RenderRepaintBoundary#cf00b@Offset(200.0, 1353.0), RenderIgnorePointer#cd042@Offset(200.0, 1353.0), RenderAnimatedOpacity#bf0f8@Offset(200.0, 1353.0), RenderAnimatedOpacity#8d402@Offset(200.0, 1353.0), _RenderColoredBox#19a76@Offset(200.0, 1353.0), RenderAnimatedOpacity#ef01f@Offset(200.0, 1353.0), RenderIgnorePointer#8fbfc@Offset(200.0, 1353.0), RenderAnimatedOpacity#c6348@Offset(200.0, 1353.0), RenderRepaintBoundary#707b4@Offset(200.0, 1353.0), RenderSemanticsAnnotations#0aeac@Offset(200.0, 1353.0), RenderOffstage#3f64f@Offset(200.0, 1353.0), RenderSemanticsAnnotations#04746@Offset(200.0, 1353.0), _RenderTheater#0df1b@Offset(200.0, 1353.0), RenderAbsorbPointer#383bd@Offset(200.0, 1353.0), RenderPointerListener#115af@Offset(200.0, 1353.0), RenderSemanticsAnnotations#fe1c2@Offset(200.0, 1353.0), RenderCustomPaint#d48d6@Offset(200.0, 1353.0), RenderSemanticsAnnotations#0f506@Offset(200.0, 1353.0), RenderSemanticsAnnotations#9c2a6@Offset(200.0, 1353.0), RenderSemanticsAnnotations#9a733@Offset(200.0, 1353.0), RenderTapRegionSurface#0c5eb@Offset(200.0, 1353.0), RenderSemanticsAnnotations#f57c7@Offset(200.0, 1353.0), RenderSemanticsAnnotations#f8fa2@Offset(200.0, 1353.0), HitTestEntry<HitTestTarget>#cda6b(_ReusableRenderView#9653d), HitTestEntry<HitTestTarget>#3d65f(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.goToRackCard (file:///C:/Users/mstfg/OneDrive/Desktop/Virtual%20Try-On%20Mobile%20Application/see_it_on/test/my_garments_test.dart:212:20)
+<asynchronous suspension>
+#4      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/mstfg/OneDrive/Desktop/Virtual%20Try-On%20Mobile%20Application/see_it_on/test/my_garments_test.dart:229:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:05 +205: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü uyarı varken Üzerimde Gör önce sorar; Fotoğrafı değiştir denemeyi başlatmaz
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:05 +206: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı raftaki kendi kıyafetini seçmek indirir ve kategorisine geçer
+00:05 +206: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü Yine de dene denemeyi başlatır
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+[ApiService] İstek Gönderiliyor -> Kategori: upper, BaseUrl: http://10.0.2.2:8000
+[ApiService] Yanıt durumu: 400
+[ApiService] Kritik Bağlantı veya API Hatası: Exception: HTTP 400
+[LoadingScreen] Hata: Exception: HTTP 400
+00:05 +207: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı raftaki kendi kıyafetini seçmek indirir ve kategorisine geçer
+00:05 +208: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü uyarı kutusu en/dark 360 genişlikte taşmasız
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:05 +209: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı raftaki kendi kıyafeti Sil ile onaydan sonra silinir; örneklerde Sil yok
+00:05 +209: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: fotoğraf kontrolü uyarı kutusu tr/light 360 genişlikte taşmasız
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:05 +210: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı raftaki kendi kıyafeti Sil ile onaydan sonra silinir; örneklerde Sil yok
+00:05 +211: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı raftaki kendi kıyafeti Sil ile onaydan sonra silinir; örneklerde Sil yok
+00:05 +211: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/home_spin_test.dart: bağlantı düğümü uyarı kutusunun üstüne binmez
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:05 +212: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı raftaki kendi kıyafeti Sil ile onaydan sonra silinir; örneklerde Sil yok
+00:06 +213: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: kıyafet rafı oturum yoksa Kıyafet ekle giriş mesajı verir, raf değişmez
+
+Warning: A call to tap() with finder "Found 1 widget with key [<'rackAddCard'>]: [
+  Column-[<'rackAddCard'>](direction: vertical, mainAxisAlignment: center, crossAxisAlignment: center, dependencies: [_ScrollableScope], renderObject: RenderFlex#5a0ea),
+]" derived an Offset (Offset(200.0, 1353.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderFlex#5a0ea
+The hit test result at that offset is: HitTestResult(RenderDecoratedBox#3aa69@Offset(50.0, 70.0), RenderConstrainedBox#70b0d@Offset(50.0, 70.0), RenderPointerListener#f3601@Offset(50.0, 70.0), RenderSemanticsGestureHandler#d2ebc@Offset(50.0, 70.0), RenderFlex#9f385@Offset(50.0, 90.0), RenderOpacity#1454b@Offset(50.0, 90.0), RenderPositionedBox#e6b6e@Offset(63.0, 90.0), RenderRepaintBoundary#3aa03@Offset(63.0, 90.0), RenderIndexedSemantics#7973b@Offset(63.0, 90.0), RenderSliverFillViewport@(mainAxis: 180.0, crossAxis: 90.0), _RenderSliverFractionalPadding@(mainAxis: 180.0, crossAxis: 90.0), RenderViewport#ed1b1@Offset(180.0, 90.0), RenderIgnorePointer#3805c@Offset(180.0, 90.0), RenderSemanticsAnnotations#8ed8a@Offset(180.0, 90.0), RenderPointerListener#1849d@Offset(180.0, 90.0), RenderSemanticsGestureHandler#02f58@Offset(180.0, 90.0), RenderPointerListener#6b744@Offset(180.0, 90.0), _RenderScrollSemantics#4a2ec@Offset(180.0, 90.0), RenderClipRect#ef3c9@Offset(180.0, 90.0), RenderStack#8dfb1@Offset(180.0, 90.0), RenderConstrainedBox#c416c@Offset(180.0, 90.0), RenderFlex#10562@Offset(180.0, 126.0), RenderFlex#2f741@Offset(180.0, 1297.0), RenderPadding#d4630@Offset(200.0, 1297.0), _RenderSingleChildViewport#6a03f@Offset(200.0, 1297.0), RenderIgnorePointer#3f7b4@Offset(200.0, 1297.0), RenderSemanticsAnnotations#a9fc7@Offset(200.0, 1297.0), RenderPointerListener#e2d8a@Offset(200.0, 1297.0), RenderSemanticsGestureHandler#855fd@Offset(200.0, 1297.0), RenderPointerListener#93f08@Offset(200.0, 1297.0), _RenderScrollSemantics#61012@Offset(200.0, 1297.0), RenderClipRect#0938c@Offset(200.0, 1297.0), RenderPadding#a1213@Offset(200.0, 1297.0), RenderCustomMultiChildLayoutBox#e53a2@Offset(200.0, 1353.0), _RenderInkFeatures#e62c9@Offset(200.0, 1353.0), RenderPhysicalModel#06818@Offset(200.0, 1353.0), RenderSemanticsAnnotations#39fab@Offset(200.0, 1353.0), RenderRepaintBoundary#e3155@Offset(200.0, 1353.0), RenderIgnorePointer#4619e@Offset(200.0, 1353.0), RenderAnimatedOpacity#367dc@Offset(200.0, 1353.0), RenderAnimatedOpacity#b16c0@Offset(200.0, 1353.0), _RenderColoredBox#97e89@Offset(200.0, 1353.0), RenderAnimatedOpacity#8890c@Offset(200.0, 1353.0), RenderIgnorePointer#d6bf7@Offset(200.0, 1353.0), RenderAnimatedOpacity#3b782@Offset(200.0, 1353.0), RenderRepaintBoundary#7320c@Offset(200.0, 1353.0), RenderSemanticsAnnotations#8e497@Offset(200.0, 1353.0), RenderOffstage#b6151@Offset(200.0, 1353.0), RenderSemanticsAnnotations#3d2e5@Offset(200.0, 1353.0), _RenderTheater#2e04c@Offset(200.0, 1353.0), RenderAbsorbPointer#0ae01@Offset(200.0, 1353.0), RenderPointerListener#9a247@Offset(200.0, 1353.0), RenderSemanticsAnnotations#4ff7e@Offset(200.0, 1353.0), RenderCustomPaint#9fd48@Offset(200.0, 1353.0), RenderSemanticsAnnotations#a274a@Offset(200.0, 1353.0), RenderSemanticsAnnotations#fd4f2@Offset(200.0, 1353.0), RenderSemanticsAnnotations#6d717@Offset(200.0, 1353.0), RenderTapRegionSurface#fdeb9@Offset(200.0, 1353.0), RenderSemanticsAnnotations#cab31@Offset(200.0, 1353.0), RenderSemanticsAnnotations#6d014@Offset(200.0, 1353.0), HitTestEntry<HitTestTarget>#9f7e1(_ReusableRenderView#9653d), HitTestEntry<HitTestTarget>#84f66(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure>.goToRackCard (file:///C:/Users/mstfg/OneDrive/Desktop/Virtual%20Try-On%20Mobile%20Application/see_it_on/test/my_garments_test.dart:212:20)
+<asynchronous suspension>
+#4      main.<anonymous closure>.<anonymous closure> (file:///C:/Users/mstfg/OneDrive/Desktop/Virtual%20Try-On%20Mobile%20Application/see_it_on/test/my_garments_test.dart:280:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:06 +214: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: logo tanıtım, giriş ve ana ekranda askı işareti var
+[Home] Raf için kıyafetler alınamadı: 'package:supabase_flutter/src/supabase.dart': Failed assertion: line 32 pos 7: '_instance._initialized': You must initialize the supabase instance before calling Supabase.instance
+00:06 +215: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: logo işaret temanın vurgu rengini kullanır ve oranı korunur
+00:06 +216: C:/Users/mstfg/OneDrive/Desktop/Virtual Try-On Mobile Application/see_it_on/test/my_garments_test.dart: tablo yok hatası tanınır
+00:06 +217: All tests passed!

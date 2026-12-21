@@ -1,0 +1,13 @@
+profile,category,person,garment,http,ok,render_time,wall_time,width,height,error
+full,upper,mannequins/m-m.jpg,garments/sweater-wave.jpg,200,True,11.47,11.94,864,1152,
+full,upper,mannequins/w-s.jpg,garments/blazer.jpg,200,True,11.55,12.012,864,1152,
+full,upper,mannequins/m-m.jpg,garments/sweater-wave.jpg,200,True,11.43,11.865,864,1152,
+full,lower,mannequins/w-m.jpg,garments/jeans-w.jpg,200,True,11.65,12.078,864,1152,
+full,lower,mannequins/m-m.jpg,garments/chino-m.jpg,200,True,11.74,12.196,864,1152,
+full,lower,mannequins/w-m.jpg,garments/jeans-w.jpg,200,True,11.6,12.044,864,1152,
+full,overall,mannequins/w-m.jpg,garments/blazer.jpg,200,True,11.48,11.936,864,1152,
+full,overall,mannequins/m-l.jpg,garments/shirt-stripe.jpg,200,True,11.48,11.926,864,1152,
+full,overall,mannequins/w-m.jpg,garments/blazer.jpg,200,True,11.55,12.039,864,1152,
+preview,upper,mannequins/m-m.jpg,garments/sweater-wave.jpg,200,True,2.28,2.54,720,960,
+preview,upper,mannequins/w-s.jpg,garments/blazer.jpg,200,True,2.25,2.528,720,960,
+preview,upper,mannequins/m-m.jpg,garments/sweater-wave.jpg,200,True,2.27,2.536,720,960,

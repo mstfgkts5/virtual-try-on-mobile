@@ -72,6 +72,13 @@ def test_parsers():
     assert reg.parse_flutter_analyze("2 issues found. (ran in 44s)") == {"issues": 2, "ok": False}
 
 
+def test_preview_baseline_is_current_profile():
+    # 480x640 · 6 adım önizlemesi (2026-12-15 ölçümü); eski 1,17 sn 384x512 · 3 adım içindi
+    assert BASE["speed_render_s"]["preview/upper"] == 2.27
+    rows = reg.compare(BASE, bench(preview=2.27), quality(), on_mains=True)
+    assert status(rows)["süre preview/upper (s)"] == "ok"
+
+
 def test_baseline_matches_reported_numbers():
     # Ara Rapor Bölüm 10.9 ile aynı sayılar
     assert BASE["speed_render_s"]["full/upper"] == 14.19

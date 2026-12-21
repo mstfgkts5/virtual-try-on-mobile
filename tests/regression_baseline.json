@@ -6,8 +6,9 @@
     "full/upper": 14.19,
     "full/lower": 14.59,
     "full/overall": 14.38,
-    "preview/upper": 1.17
+    "preview/upper": 2.27
   },
+  "preview_note": "Önizleme tabanı 2026-12-15_1311 ölçümünden (480x640, 6 adım, net kareye geri yapıştırma; eski 384x512 · 3 adım 1,17 sn idi, telefon testinde görüntü bozuk bulunduğu için bilerek değiştirildi)",
   "success_rate": 1.0,
   "quality": {
     "pairs": 50,
