@@ -1,3 +1,5 @@
 tarih,commit,backend_gecti,flutter_gecti/kaldi,guc,upper_s,lower_s,overall_s,onizleme_s,basari,ssim,lpips,sonuc
 2026-11-17_1641,a42f7d9,87,193/0,AC (şarjda),16.04,17.02,16.33,1.84,1.0,0.8652,0.1357,kaldi
 2026-12-10_1009,1046fbb,87,193/0,AC (şarjda),17.02,18.11,16.94,1.85,1.0,0.8652,0.1357,kaldi
+2026-12-15_1311,b2b26e6,87,217/0,AC (şarjda),11.48,11.66,11.5,2.27,1.0,0.8652,0.1357,kaldi
+2026-12-22_1544,ed4c4c5,91,223/0,AC (şarjda),11.47,11.68,11.54,2.31,1.0,0.8653,0.1357,kaldi
