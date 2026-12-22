@@ -27,8 +27,8 @@ Teslim: çalışan uygulama + rapor + sunum.
 - [x] Yan ve arka açı kalitesi denendi (3/4 ön, profil, arka sunulabilir); sınırlar KNOWN_LIMITATIONS 4–6
 - [x] Akıcı dönüş: 12 ana kare + RIFE ara kareleri (48 kare), sürüklemede eylemsizlik, JPEG kareler; hazır set 20 kare (ara)
 - [x] Hız: varsayılan 15 adım · 576×768 (tek görsel 73,6 → 16,8 sn; şarjda ~8 sn) — `tests/bench_speed.py`
-- [ ] Gerçek bir dönüş videosundan 48 karelik hazır set (`tools/make_spin_set.py --tweens 3`)
-- [ ] iPhone'da gerçek dönüş videosuyla dene (dikey döndürme, HEVC)
+- [x] ~~Gerçek bir dönüş videosundan 48 karelik hazır set~~ — gerek kalmadı: 15 Aralık'ta video gerektirmeyen dönen manken (kadın/erkek) eklendi
+- [x] ~~iPhone'da gerçek dönüş videosuyla dene~~ — dönen manken iPhone ve Android'de denendi (22 Aralık)
 - [x] **Türkçe / İngilizce dil desteği** (Flutter gen-l10n): tüm ekranlar iki dilli, Ayarlar ekranından TR/EN, seçim kalıcı, 23 otomatik test
 - [x] Kayıt ve giriş akışı: Supabase e-posta/şifre (doğrulamasız), oturum hatırlama (AuthGate), Ayarlar'da çıkış, TR/EN hata mesajları (hatalı şifre, kayıtlı e-posta, çok fazla deneme, bağlantı yok), 20 sn zaman aşımı, şifre göster/gizle — 43 test, gerçek hesapla tarayıcıda doğrulandı
 - [ ] (Takip) Çevrimdışı açılışta süresi dolmuş oturum Supabase.initialize'ı askıda bırakabiliyor (kütüphane davranışı) — incele
@@ -37,16 +37,16 @@ Teslim: çalışan uygulama + rapor + sunum.
 - [x] Android release: INTERNET izni + yerel http backend için cleartext izni, uygulama adı "SeeItOn"
 - [x] Tasarım düzenlemesi (dergi tarzı): Playfair Display + Inter, renk belirteçleri, açık/koyu tema (Ayarlar'da Sistem/Açık/Koyu, kalıcı), ortak bileşenler, sayfa geçişi; tanıtım dergi kapağı, giriş, ana, yükleme, sonuç, gardırop ekranları yenilendi — 360 px taşma testleri (TR/EN, açık/koyu)
 - [x] Uygulama içi kamera (1. aşama): silüet rehberi, 3-2-1 geri sayım, Kullan/Tekrar çek, ön/arka kamera, izin reddi ve kamera yok ekranları, galeriye geçiş; Android/iOS izinleri — 92 test
-- [ ] Kamerayı gerçek telefonda ve tarayıcı kamerasıyla dene
+- [x] Kamerayı gerçek telefonda ve tarayıcı kamerasıyla dene — 22 Aralık: Android APK ve iPhone Safari ([DEVICE_TESTS](evidence/DEVICE_TESTS_2026-12-22.md))
 - [x] **Canlı dene** (neredeyse canlı): kamera açık, yandaki şeritten kıyafet seçilince ~1 sn'de bir önizleme (384×512, DPM-Solver++ 3 adım, iki istek üst üste), "Bu kareyi kaydet" tam kalite; HTTPS demo betiği `start_demo.ps1`
-- [ ] Canlı denemeyi iPhone'da HTTPS üzerinden dene — 17 Kasım: `start_demo.ps1` artık uygulama ve backend'i tek HTTPS adresinde (`https://<IP>:8443`, `tools/lan_server.py`) sunuyor; telefonda denenecek
+- [x] Canlı denemeyi iPhone'da HTTPS üzerinden dene — 22 Aralık: iPhone ve Android'de çalıştı, tam kaliteyle kaydet ~11,8 sn ([DEVICE_TESTS](evidence/DEVICE_TESTS_2026-12-22.md)). Önceki not: 17 Kasım: `start_demo.ps1` artık uygulama ve backend'i tek HTTPS adresinde (`https://<IP>:8443`, `tools/lan_server.py`) sunuyor; telefonda denenecek
 - [x] DPM-Solver++'a geçiş: tam kalite 8 adım (8,2 → ~5 sn), önizleme 3 adım (~1 sn) — [PERFORMANCE.md](PERFORMANCE.md)
 - [x] Tekrarlanan ve kullanılmayan kodu temizle (`splash_screen.dart` kopyası, 8 widget, eski görseller)
 
 ## 4. Hafta (24–30 Kasım) – Test ve dokümantasyon
 - [x] Gerçek telefonda uçtan uca test (iPhone 15 Pro, Safari, kişisel erişim noktası üzerinden): giriş, manken + örnek kıyafet, kendi fotoğrafı, sonuç, gardırop, koyu tema, EN — hepsi çalıştı (~48 sn / deneme)
 - [x] Bol/açık dış giyimde vücudun ince görünmesi incelendi: maskeyi siluete kırpmak denendi, iyileşme yok → bilinen sınır olarak belgelendi ([KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md))
-- [ ] Yerel iOS/Android derlemesiyle (kamera dahil) test — iOS için Mac gerekir. 17 Kasım: release APK derlendi (eski Supabase eklentileri `sign_in_with_apple` ve `app_links` için derleme düzeltmeleri), Ayarlar'a sunucu adresi eklendi; Android telefonda denenecek
+- [x] Android release APK ile (kamera dahil) gerçek telefonda test — 22 Aralık, 10 senaryo geçti ([DEVICE_TESTS](evidence/DEVICE_TESTS_2026-12-22.md)). Yerel iOS derlemesi için Mac gerektiğinden iOS web (Safari) üzerinden test edildi. 17 Kasım: release APK derlendi (eski Supabase eklentileri `sign_in_with_apple` ve `app_links` için derleme düzeltmeleri), Ayarlar'a sunucu adresi eklendi; Android telefonda denenecek
 - [x] Çevrimdışı demo modu (17 Kasım): sunucuya ulaşılamazsa hazır manken + örnek kıyafet için önceden üretilmiş sonuç gösterilir, sonuç ekranında "Örnek sonuç" etiketi; 60 çiftin 49'u (11'i gözle elendi, `backend/make_demo_results.py`)
 - [x] Performans ölçümleri: kategori başına ~8 sn (şarjda), 48 karelik dönüş 111 sn, VRAM 3,7 GB — [PERFORMANCE.md](PERFORMANCE.md)
 - [x] Mimari ve sıra diyagramları güncellendi (bileşenler, tek görsel, 360° dönüş, giriş/gardırop, veri modeli, kullanım senaryoları) — [ARCHITECTURE.md](../ARCHITECTURE.md)
