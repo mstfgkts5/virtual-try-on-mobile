@@ -1,0 +1,111 @@
+{
+  "backend": {
+    "status": "ok",
+    "engine": "CatVTON",
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "vram_total_mb": 8150,
+      "vram_free_mb": 4379
+    }
+  },
+  "power": "AC (şarjda)",
+  "repeat": 3,
+  "by_profile_category": {
+    "full/upper": {
+      "requests": 3,
+      "succeeded": 3,
+      "render_time": {
+        "n": 3,
+        "mean": 11.47,
+        "std": 0.06,
+        "min": 11.41,
+        "max": 11.53,
+        "median": 11.46
+      },
+      "wall_time": {
+        "n": 3,
+        "mean": 11.93,
+        "std": 0.06,
+        "min": 11.88,
+        "max": 11.99,
+        "median": 11.91
+      }
+    },
+    "full/lower": {
+      "requests": 3,
+      "succeeded": 3,
+      "render_time": {
+        "n": 3,
+        "mean": 11.68,
+        "std": 0.09,
+        "min": 11.62,
+        "max": 11.79,
+        "median": 11.64
+      },
+      "wall_time": {
+        "n": 3,
+        "mean": 12.14,
+        "std": 0.08,
+        "min": 12.1,
+        "max": 12.24,
+        "median": 12.1
+      }
+    },
+    "full/overall": {
+      "requests": 3,
+      "succeeded": 3,
+      "render_time": {
+        "n": 3,
+        "mean": 11.54,
+        "std": 0.08,
+        "min": 11.45,
+        "max": 11.59,
+        "median": 11.58
+      },
+      "wall_time": {
+        "n": 3,
+        "mean": 12.04,
+        "std": 0.09,
+        "min": 11.94,
+        "max": 12.1,
+        "median": 12.08
+      }
+    },
+    "preview/upper": {
+      "requests": 3,
+      "succeeded": 3,
+      "render_time": {
+        "n": 3,
+        "mean": 2.31,
+        "std": 0.03,
+        "min": 2.29,
+        "max": 2.35,
+        "median": 2.29
+      },
+      "wall_time": {
+        "n": 3,
+        "mean": 2.62,
+        "std": 0.04,
+        "min": 2.59,
+        "max": 2.67,
+        "median": 2.6
+      }
+    }
+  },
+  "success_rate": {
+    "requests": 12,
+    "succeeded": 12,
+    "rate": 1.0
+  },
+  "errors": [],
+  "capacity": {
+    "sequential_images_per_min": 5.0,
+    "concurrent_3_total_s": 36.19,
+    "concurrent_3_succeeded": 3,
+    "concurrent_3_wall_each": [
+      12.34,
+      24.34,
+      36.19
+    ]
+  }
+}

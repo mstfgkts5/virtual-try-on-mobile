@@ -6,7 +6,7 @@
     "full/upper": 14.19,
     "full/lower": 14.59,
     "full/overall": 14.38,
-    "preview/upper": 1.17
+    "preview/upper": 2.31
   },
   "success_rate": 1.0,
   "quality": {
@@ -20,5 +20,6 @@
     "ssim_drop": 0.01,
     "lpips_rise": 0.01,
     "quality_failed_pairs": 1
-  }
+  },
+  "preview_note": "2026-12-22: önizleme tabanı 1.17 -> 2.31 sn. Profil a8d395d (2026-12-14) ile kalite için 384x512/3 adımdan 480x640/6 adıma çıkarıldı; 2026-12-15 ve 2026-12-22 ölçümleri 2.27/2.31 sn."
 }
